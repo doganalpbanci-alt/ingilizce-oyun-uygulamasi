@@ -21,6 +21,9 @@ Hiçbir kurulum, sunucu veya internet bağlantısı gerekmez.
 ### Oyunlar
 | Oyun | Beceri | Açıklama |
 |---|---|---|
+| 🖐️ Parmakla Oyla | Kelime, Gramer | Bütün sınıf aynı anda cevaplar: süre bitince herkes şıkkın numarasını parmağıyla gösterir. Sonda tekrar edilecekler listesi. |
+| ✍️ Yaz ve Göster | Yazım | Türkçesi çıkar ya da kelime sesli okunur; herkes kâğıda yazar, birlikte gösterir; doğru yazım harf harf açılır. |
+| 🔁 Fiil Halleri | Gramer | Düzensiz fiiller V1-V2-V3: cümledeki geçmiş biçimden yalın hâli bul, eksik hâli tamamla, hızlı kartlar. LGS odaklı. |
 | ⚡ Doğru mu Yanlış mı? | Kelime, Gramer | Süreye karşı hızlı karar: eşleşme / cümle doğru mu? Seri çarpanı, cihazda rekor. |
 | 🧱 Gramer Kulesi | Gramer | Boşluğa doğru kalıbı seç, kuleni yükselt. Yanlışta kısa Türkçe kural. Tek kişi + takımlı. |
 | 🔠 Harf Karıştır | Yazım | Türkçe ipucundan karışık harflerle İngilizce kelimeyi yaz. Klavye destekli. |
@@ -37,7 +40,7 @@ Hiçbir kurulum, sunucu veya internet bağlantısı gerekmez.
 ### Çalışma Araçları
 | Araç | Açıklama |
 |---|---|
-| 📚 Kelime Kartları | Ünite ünite kelime listesi + flashcard; 🔊 ile kelimeyi sesli dinleme. |
+| 📚 Kelime Kartları | Kelime listesi, aralıklı tekrar kartları (Biliyorum / Tekrar), çoktan seçmeli ya da yazarak test, ünite ilerlemesi ve ⭐ Zor Kelimeler (bu cihazda saklanır, ad istenmez). |
 | 📋 İçerik İnceleme | Öğretmen için: taslak kelime/cümle/gramer maddelerini gözden geçir, sorunluyu işaretle + not al, listeyi kopyala ya da yazdır. |
 
 ## Veritabanları
@@ -46,10 +49,13 @@ Hiçbir kurulum, sunucu veya internet bağlantısı gerekmez.
 |---|---|---|
 | `data/curriculum.js` | MEB 5-8 kelimeleri (1181) | Kelime oyunları, Harf Karıştır |
 | `data/twinkl.js` | Twinkl L1-5 kelimeleri (577) | Kelime oyunları, Harf Karıştır |
-| `data/sentences.js` | MEB 5-8 cümleleri (38 ünitenin tamamı) | Cümle Kurma |
-| `data/twinkl-sentences.js` | Twinkl L1-5 cümleleri (154) | Cümle Kurma |
-| `data/grammar.js` | MEB 5-8 gramer maddeleri (266) | Gramer Kulesi, Halat Çekme, Doğru mu Yanlış mı |
-| `data/twinkl-grammar.js` | Twinkl L1-5 gramer maddeleri (200) | Aynı |
+| `data/sentences.js` | MEB 5-8 cümleleri (311, ünite başına ≥8) | Cümle Kurma |
+| `data/twinkl-sentences.js` | Twinkl L1-5 cümleleri (400, ders başına 8) | Cümle Kurma |
+| `data/grammar.js` | MEB 5-8 gramer maddeleri (380, ünite başına 10) | Gramer Kulesi, Halat Çekme, Doğru mu Yanlış mı |
+| `data/verbs.js` | Fiil halleri V1-V2-V3 + Türkçe + örnek cümle (135) | Fiil Halleri |
+| `data/twinkl-grammar.js` | Twinkl L1-5 gramer maddeleri (500, ders başına 10) | Aynı |
+
+Veri girildikten sonra `node tools/veri-denetimi.js` içerik kurallarını denetler.
 
 MEB kelime dağılımı: 5. sınıf 529 · 6. sınıf 144 · 7. sınıf 144 · 8. sınıf 364.
 

@@ -1,0 +1,308 @@
+.po-header {
+  background: linear-gradient(135deg, #f97316 0%, #db2777 50%, #7c3aed 100%);
+}
+
+.po-two { grid-template-columns: 1fr 1fr; }
+
+.po-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.po-auto { margin-bottom: 18px; }
+
+@media (max-width: 600px) {
+  .po-two, .po-row { grid-template-columns: 1fr; }
+}
+
+/* ---------- Oyun ekranı ---------- */
+
+body.po-playing main { padding-top: 66px; max-width: 1600px; }
+
+.screen.po-play {
+  max-width: 1500px;
+  padding-top: 0;
+  padding-bottom: 24px;
+}
+
+.po-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.po-top .play-chip { font-size: clamp(14px, 1.6vw, 20px); }
+.po-top .play-chip strong { font-size: 1.15em; }
+.po-top .ghost-btn.small { font-size: clamp(13px, 1.3vw, 17px); padding: 8px 18px; }
+
+.po-phase-think { background: #fef3c7; }
+.po-phase-show, .po-phase-wait { background: #fce7f3; color: #9d174d; }
+.po-phase-revealed { background: #dcfce7; color: #166534; }
+
+.po-timer-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.po-timer-track { flex: 1; margin: 0; height: 18px; }
+.po-timer-bar { transition: width 0.1s linear; background: linear-gradient(90deg, #f97316, #db2777); }
+.po-timer-bar.low { background: #dc2626; }
+
+.po-timer-num {
+  min-width: 2ch;
+  font-size: clamp(26px, 3.4vw, 46px);
+  font-weight: 900;
+  text-align: center;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Soru */
+.po-question {
+  position: relative;
+  background: var(--card-bg);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: clamp(12px, 2vw, 26px) clamp(16px, 4vw, 70px);
+  text-align: center;
+  margin-bottom: clamp(12px, 1.8vw, 22px);
+}
+
+.po-label {
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-weight: 700;
+  font-size: clamp(15px, 1.8vw, 24px);
+}
+
+.po-prompt {
+  margin: 0;
+  font-weight: 900;
+  font-size: clamp(36px, 6.4vw, 104px);
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+}
+
+.po-prompt.long { font-size: clamp(28px, 4.6vw, 74px); }
+.po-prompt.sentence { font-size: clamp(26px, 4.2vw, 66px); font-weight: 800; }
+
+.po-gap {
+  display: inline-block;
+  min-width: 2.6em;
+  margin: 0 0.15em;
+  padding: 0 0.3em;
+  border-bottom: 0.08em solid #db2777;
+  color: #db2777;
+}
+
+.po-gap.filled { color: #15803d; border-color: #15803d; }
+
+.po-speak {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: none;
+  background: #eef2ff;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+/* Şıklar: sınıfın arkasından okunacak büyüklükte, numaralı ve renkli. */
+.po-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(10px, 1.6vw, 22px);
+}
+
+.po-options.three { grid-template-columns: repeat(3, 1fr); }
+
+.po-option {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.6vw, 24px);
+  min-height: clamp(84px, 13vh, 170px);
+  padding: clamp(10px, 1.4vw, 20px) clamp(12px, 2vw, 28px);
+  border-radius: var(--radius-lg);
+  color: #fff;
+  box-shadow: var(--shadow-md);
+  transition: opacity 0.25s ease, transform 0.25s ease, filter 0.25s ease;
+  min-width: 0;
+}
+
+.po-c1 { background: #dc2626; }
+.po-c2 { background: #2563eb; }
+.po-c3 { background: #d97706; }
+.po-c4 { background: #16a34a; }
+
+.po-num {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: clamp(58px, 7vw, 120px);
+  height: clamp(58px, 7vw, 120px);
+  border-radius: 50%;
+  background: #fff;
+  font-weight: 900;
+  font-size: clamp(40px, 5.4vw, 92px);
+  line-height: 1;
+}
+
+.po-c1 .po-num { color: #dc2626; }
+.po-c2 .po-num { color: #2563eb; }
+.po-c3 .po-num { color: #b45309; }
+.po-c4 .po-num { color: #15803d; }
+
+.po-text {
+  flex: 1;
+  min-width: 0;
+  font-weight: 800;
+  font-size: clamp(24px, 3.4vw, 58px);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+}
+
+.po-text.long { font-size: clamp(20px, 2.6vw, 44px); }
+
+.po-options.three .po-option { flex-direction: column; text-align: center; justify-content: center; }
+.po-options.three .po-text { flex: none; }
+
+.po-option.dim { opacity: 0.22; filter: grayscale(0.7); transform: scale(0.97); }
+.po-option.right {
+  transform: scale(1.03);
+  box-shadow: 0 0 0 6px #fff, 0 0 0 12px #22c55e, var(--shadow-lg);
+}
+
+/* Kontroller */
+.po-controls {
+  margin-top: clamp(12px, 1.8vw, 22px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.po-main-btns { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+
+.po-big { font-size: clamp(18px, 2vw, 26px); padding: 14px 36px; }
+
+.po-tally {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.po-tally-label { font-weight: 700; color: var(--muted); }
+
+.po-tally-btn {
+  border: 2px solid #d8dae6;
+  background: var(--card-bg);
+  border-radius: 999px;
+  padding: 10px 20px;
+  font-size: clamp(15px, 1.5vw, 19px);
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--text);
+}
+
+.po-tally-btn.good.selected { background: #dcfce7; border-color: #16a34a; }
+.po-tally-btn.half.selected { background: #fef3c7; border-color: #d97706; }
+.po-tally-btn.low.selected { background: #fee2e2; border-color: #dc2626; }
+
+.po-keys { margin: 0; font-size: 13px; }
+
+/* "Göster!" katmanı */
+/* Şıklar görünür kalsın diye ekranı karartmaz; soru kartının üstüne biner. */
+.po-overlay {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: clamp(90px, 16vh, 200px);
+  z-index: 40;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.po-overlay-inner {
+  font-size: clamp(54px, 10vw, 170px);
+  font-weight: 900;
+  color: #fff;
+  background: #db2777;
+  border-radius: 999px;
+  padding: 0.05em 0.6em 0.12em;
+  box-shadow: 0 0 0 8px #fff, var(--shadow-lg);
+  animation: po-pop 0.4s ease-out;
+  text-align: center;
+  white-space: nowrap;
+}
+
+@keyframes po-pop {
+  from { transform: scale(0.5); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* Bitiş */
+.po-stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 10px 0 18px;
+}
+
+.po-stat {
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-weight: 700;
+  background: #f1f2f8;
+}
+
+.po-stat strong { font-size: 1.2em; margin-left: 4px; }
+.po-stat-good { background: #dcfce7; }
+.po-stat-half { background: #fef3c7; }
+.po-stat-low { background: #fee2e2; }
+
+.po-review { text-align: left; }
+.po-review h3 { margin: 6px 0 10px; }
+.po-review ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.po-review li {
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: #f7f7fb;
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+
+.po-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  margin-right: 6px;
+}
+
+.po-badge.low { background: #fee2e2; color: #b91c1c; }
+.po-badge.half { background: #fef3c7; color: #92400e; }
+
+.po-great { text-align: center; font-weight: 700; font-size: 18px; }
+.po-retry { background: #db2777; }
+
+@media (max-width: 600px) {
+  .po-options, .po-options.three { grid-template-columns: 1fr; }
+  .po-options.three .po-option { flex-direction: row; text-align: left; justify-content: flex-start; }
+  .po-option { min-height: 64px; }
+  .po-num { width: 52px; height: 52px; font-size: 34px; }
+}

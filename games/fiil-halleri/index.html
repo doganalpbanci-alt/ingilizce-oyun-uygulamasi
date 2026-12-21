@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Fiil Halleri - İngilizce Hub</title>
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/setup.css">
+<link rel="stylesheet" href="../../css/play.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="back-link" href="../../index.html">← Menüye Dön</a>
+<button id="sound-toggle" type="button" class="sound-toggle" aria-label="Sesi aç/kapat">🔊</button>
+
+<header class="hub-header fh-header">
+  <h1>🔁 Fiil Halleri</h1>
+  <p class="tagline">build – built – built: fiilin üç hâlini tanı, tamamla, ezberle!</p>
+</header>
+
+<main>
+
+  <!-- 1) Kurulum -->
+  <section id="screen-setup" class="screen">
+    <div class="panel">
+      <h2>Fiilleri Seç</h2>
+
+      <div class="field">
+        <span>Seviye</span>
+        <div id="level-checkboxes" class="unit-checkboxes fh-levels"></div>
+        <label class="unit-checkbox fh-regular-toggle">
+          <input type="checkbox" id="include-regular">
+          <span>➕ Düzenli fiilleri de kat <small>(study → studied, stop → stopped gibi yazım tuzakları)</small></span>
+        </label>
+        <p id="verb-count" class="hint"></p>
+      </div>
+
+      <div class="field">
+        <span>Oyun Türü</span>
+        <div class="mode-options">
+          <label class="mode-option">
+            <input type="radio" name="game-type" value="find" checked>
+            <span class="mode-option-title">🔍 Yalın Hâli Bul</span>
+            <span class="mode-option-desc">LGS tarzı: cümledeki geçmiş zaman fiilinin yalın hâlini (V1) ve anlamını bul.</span>
+          </label>
+          <label class="mode-option">
+            <input type="radio" name="game-type" value="complete">
+            <span class="mode-option-title">🧩 Üçlüyü Tamamla</span>
+            <span class="mode-option-desc">go – ? – gone: eksik hâli seç. Şıklarda "goed", "buyed" gibi sık yapılan hatalar var.</span>
+          </label>
+          <label class="mode-option">
+            <input type="radio" name="game-type" value="cards">
+            <span class="mode-option-title">🃏 Hızlı Kartlar</span>
+            <span class="mode-option-desc">Kartı çevir, üç hâli gör. Bilmediklerin destenin sonuna tekrar gelir.</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="field" id="play-style-field">
+        <span>Kim oynuyor?</span>
+        <div class="mode-options fh-two">
+          <label class="mode-option">
+            <input type="radio" name="play-style" value="solo" checked>
+            <span class="mode-option-title">🧑‍🎓 Tek Kişi</span>
+            <span class="mode-option-desc">Seri yap, sonda yanlış yaptığın fiilleri gör.</span>
+          </label>
+          <label class="mode-option">
+            <input type="radio" name="play-style" value="team">
+            <span class="mode-option-title">🏫 Takımlar (2-4)</span>
+            <span class="mode-option-desc">Takımlar sırayla cevaplar, her doğru 1 puan.</span>
+          </label>
+        </div>
+      </div>
+
+      <label class="field" id="team-names-field" hidden>
+        <span>Takım adları (her satıra bir takım, 2-4)</span>
+        <textarea id="team-names" rows="4">Kırmızı Takım
+Mavi Takım</textarea>
+      </label>
+
+      <label class="field">
+        <span id="count-label">Kaç soru?</span>
+        <select id="count-select">
+          <option value="10" selected>10</option>
+          <option value="15">15</option>
+          <option value="20">20</option>
+          <option value="30">30</option>
+          <option value="999">Seçimdeki tüm fiiller</option>
+        </select>
+      </label>
+
+      <p id="setup-error" class="error-text" hidden></p>
+      <button id="start-btn" type="button" class="primary-btn">Başla</button>
+    </div>
+  </section>
+
+  <!-- 2) Soru (Yalın Hâli Bul / Üçlüyü Tamamla) -->
+  <section id="screen-play" class="screen fh-play" hidden>
+    <div class="play-topbar">
+      <span class="play-chip" id="play-progress"></span>
+      <span class="play-chip" id="play-streak-chip">🔥 Seri: <strong id="play-streak">0</strong></span>
+      <span class="play-chip" id="play-score-chip">⭐ <strong id="play-score">0</strong></span>
+      <button type="button" class="ghost-btn small" data-action="back-to-setup">← Seçimi Değiştir</button>
+    </div>
+
+    <div id="team-scoreboard" class="scoreboard fh-scoreboard" hidden></div>
+
+    <div class="play-card fh-card">
+      <p id="fh-turn" class="fh-turn" hidden></p>
+      <p id="fh-prompt" class="fh-prompt"></p>
+      <div id="fh-question" class="fh-question"></div>
+      <div id="fh-options" class="fh-options"></div>
+      <p id="play-feedback" class="play-feedback"></p>
+      <div id="fh-answer" class="fh-answer" hidden></div>
+      <div class="btn-row fh-next-row">
+        <button id="next-btn" type="button" class="primary-btn" hidden>Devam →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3) Hızlı Kartlar -->
+  <section id="screen-cards" class="screen fh-cards" hidden>
+    <div class="play-topbar">
+      <span class="play-chip" id="cards-progress"></span>
+      <span class="play-chip">✅ <strong id="cards-known">0</strong></span>
+      <span class="play-chip">🔁 <strong id="cards-again">0</strong></span>
+      <button type="button" class="ghost-btn small" data-action="back-to-setup">← Seçimi Değiştir</button>
+    </div>
+
+    <button type="button" id="flashcard" class="fh-flashcard" aria-live="polite">
+      <span class="fh-face fh-front">
+        <span class="fh-level" id="card-level"></span>
+        <span class="fh-big" id="card-v1" lang="en"></span>
+        <span class="fh-tap">Çevirmek için dokun 👆</span>
+      </span>
+      <span class="fh-face fh-back">
+        <span class="fh-triple" id="card-triple" lang="en"></span>
+        <span class="fh-tr" id="card-tr"></span>
+        <span class="fh-ex" id="card-ex" lang="en"></span>
+      </span>
+    </button>
+
+    <div class="btn-row fh-card-actions">
+      <button type="button" id="card-speak" class="ghost-btn">🔊 Dinle</button>
+      <button type="button" id="card-again" class="ghost-btn fh-again-btn" disabled>🔁 Tekrar</button>
+      <button type="button" id="card-known" class="primary-btn fh-known-btn" disabled>✅ Biliyorum</button>
+    </div>
+  </section>
+
+  <!-- 4) Bitiş -->
+  <section id="screen-end" class="screen" hidden>
+    <div class="panel champion-panel">
+      <div class="champion-emoji" id="end-emoji">🏆</div>
+      <h2 id="end-title"></h2>
+      <p id="end-summary"></p>
+      <div id="end-scoreboard" class="scoreboard" hidden></div>
+      <div id="end-review" class="fh-review"></div>
+      <div class="btn-row" style="justify-content: center;">
+        <button type="button" class="ghost-btn" data-action="back-to-setup">← Seçime Dön</button>
+        <button id="restart-btn" type="button" class="primary-btn">Tekrar Oyna</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div id="confetti-container" class="confetti-container"></div>
+
+<script src="../../data/verbs.js"></script>
+<script src="../../js/shared-setup.js"></script>
+<script src="../../js/shared-sound.js"></script>
+<script src="../../js/shared-play.js"></script>
+<script src="../../js/shared-speech.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

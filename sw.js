@@ -18,7 +18,7 @@
  * Yeni dosya eklendiğinde PRECACHE listesini ve CACHE_VERSION'ı güncelle.
  */
 
-var CACHE_VERSION = "v11";
+var CACHE_VERSION = "v12";
 var CACHE_NAME = "ingilizce-hub-" + CACHE_VERSION;
 
 var PRECACHE = [
@@ -34,6 +34,7 @@ var PRECACHE = [
   "data/twinkl-sentences.js",
   "data/grammar.js",
   "data/twinkl-grammar.js",
+  "data/verbs.js",
   "js/games-registry.js",
   "js/shared-setup.js",
   "js/shared-sound.js",
@@ -59,6 +60,15 @@ var PRECACHE = [
   "games/icerik-inceleme/index.html",
   "games/icerik-inceleme/script.js",
   "games/icerik-inceleme/style.css",
+  "games/parmakla-oyla/index.html",
+  "games/parmakla-oyla/script.js",
+  "games/parmakla-oyla/style.css",
+  "games/yaz-goster/index.html",
+  "games/yaz-goster/script.js",
+  "games/yaz-goster/style.css",
+  "games/fiil-halleri/index.html",
+  "games/fiil-halleri/script.js",
+  "games/fiil-halleri/style.css",
   "games/kelime-carki/index.html",
   "games/kelime-carki/script.js",
   "games/kelime-carki/style.css",

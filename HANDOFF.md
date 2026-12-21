@@ -204,7 +204,7 @@ Backlog (yeni maddeler oturumlar ilerledikçe buraya eklenecek):
       seçilemiyor
 
 ### Faz 4 — Sınıf gerçeklerine uyum + kelime çalışması (2026-12-21)
-**Durum: 🟡 Sürüyor**
+**Durum: ✅ Tamamlandı (2026-12-21)** — içerik taslak, öğretmen onayı bekliyor
 
 Kaynak: öğretmenin ders sistemi (ders-paketi / lgs-etut / sinif-gozlemi /
 veli-raporu skill'leri) incelendi. Hub'a yansıyan sınıf kuralları:
@@ -219,22 +219,25 @@ veli-raporu skill'leri) incelendi. Hub'a yansıyan sınıf kuralları:
 
 İş paketleri (her biri ayrı alt oturum, ayrı klasör; ortak dosyaları ana
 oturum birleştirir):
-- [ ] **4.1 🖐️ Parmakla Oyla** (`games/parmakla-oyla`, kelime + gramer) —
+- [x] **4.1 🖐️ Parmakla Oyla** (`games/parmakla-oyla`, kelime + gramer) —
       tahtada 4 numaralı büyük şık, 3-2-1 geri sayım, bütün sınıf parmakla
       gösterir, sonra cevap açılır. Puan yok/isteğe bağlı.
-- [ ] **4.2 ✍️ Yaz ve Göster** (`games/yaz-goster`, yazım) — Türkçe ipucu +
+- [x] **4.2 ✍️ Yaz ve Göster** (`games/yaz-goster`, yazım) — Türkçe ipucu +
       süre, herkes defterine/mini tahtasına yazar, "Göster" ile doğru yazım
       harf harf açılır ve sesli okunur.
-- [ ] **4.3 🔁 Fiil Halleri** (`data/verbs.js` + `games/fiil-halleri`, gramer)
+- [x] **4.3 🔁 Fiil Halleri** (`data/verbs.js` + `games/fiil-halleri`, gramer)
       — düzensiz fiiller V1/V2/V3 + Türkçe; V2/V3'ten yalın hâli bulma,
       cümle içinde tanıma (LGS biçimi).
-- [ ] **4.4 📚 Kelime Kartları → kelime çalışma** — Leitner kutuları
+- [x] **4.4 📚 Kelime Kartları → kelime çalışma** — Leitner kutuları
       (Biliyorum/Tekrar), "zor kelimeler" destesi, yazarak/seçmeli test,
       ünite bazında ilerleme (localStorage, öğrenci adı yok).
-- [ ] **4.5 Veri denetim aracı** (`tools/veri-denetimi.js`, node) — CLAUDE.md
+- [x] **4.5 Veri denetim aracı** (`tools/veri-denetimi.js`, node) — CLAUDE.md
       kurallarını (aynı Türkçe çakışması, ≤12 kelime, tek `___`, id/başlık
       eşleşmesi) tek komutla denetler.
-- [ ] **4.6 Birleştirme** — registry, `sw.js`, README/CLAUDE.md, uçtan uca test.
+- [x] **4.7 Veri genişletme** — Twinkl L1-5: ders başına 4 gramer maddesi →
+      10, ~3 cümle → 8 (özel derste tek ders seçilince oyun tekrara düşüyordu).
+      MEB: ünite başına 7 madde → 10, 5 cümle → 8. Hepsi TASLAK.
+- [x] **4.6 Birleştirme** — registry, `sw.js`, README/CLAUDE.md, uçtan uca test.
 
 ---
 
@@ -699,3 +702,48 @@ Kullanıcı "siteyi ve oyunları görsel olarak daha çekici hale getir", ardın
   oyunlarda oyun ekranı 390px ve 820px'de taşmasız ve en üstten açılıyor;
   Kelime Avı sürükleyerek seçme, Eşleştirme, Cümle Kurma, karışık seçim ve
   yeni oyun testleri tekrar geçti.
+
+### Oturum 2026-12-21 — Faz 4: sınıf kurallarına uyan oyunlar, kelime çalışması, veri ×2
+Kullanıcı "bayadır geliştirmiyoruz; ders sistemime, memory'me, sunumlarıma, özel
+derslerime bak; otonom geliştir, alt oturumlar aç; yeni oyunlar, database, kelime
+çalışma" dedi. Masaüstü klasörleri (NS Koleji, Ortaokul, Genel İngilizce Kelime
+Listeleri) Remote Control listesinde ama bilgisayar bulut oturumuna açmıyor
+(`not_available`) → Ders Sunumları projesi okunamadı. Ders sistemi bunun yerine
+skill'lerden (ders-paketi, lgs-etut, sinif-gozlemi, veli-raporu) ve `teacher-os`
+deposundan okundu; çıkan kurallar CLAUDE.md'ye "Oyun tasarlarken sınıf kuralları"
+olarak yazıldı. teacher-os (çevrim içi sınıf yönetimi) ile hub bağlanmadı — ayrı
+sistem, öğrenci verisi taşıyor.
+
+İş 6 alt oturuma bölündü (her biri kendi klasöründe), ortak dosyaları ana oturum
+birleştirdi:
+- **🖐️ Parmakla Oyla**, **✍️ Yaz ve Göster**, **🔁 Fiil Halleri** (+ `data/verbs.js`,
+  135 fiil) — yeni oyunlar. Hub artık 15 oyun + 2 araç.
+- **📚 Kelime Kartları** → Leitner tekrar, ünite ilerlemesi, seçmeli/yazarak test,
+  ⭐ Zor Kelimeler (`hub-kk-leitner`).
+- **Veri:** gramer 466 → 880 (her ünite/ders 10), cümle 362 → 711 (her ünite ≥8,
+  her Twinkl dersi 8). Mevcut veride çeldiricisi de doğru olan 18 gramer maddesi
+  düzeltildi (ör. "more safe", "on the bag", "Her name is Can").
+- **Cümle Kurma:** sondaki zaman ifadesi / when-if yan cümlesi başa alınınca da doğru
+  (mevcut ~25 cümle iki sırada da doğru okunuyordu, oyun birini yanlış sayıyordu).
+- `tools/veri-denetimi.js`; eski 7 oyunda İngilizce metne `lang="en"`; kökteki
+  3 test ekran görüntüsü (1,6 MB, public) silindi; `sw.js` → `v12` (80 dosya,
+  diskle birebir).
+
+**Test:** her alt oturum kendi oyununu Playwright ile uçtan uca oynadı (4 ekran
+boyutu, çıkış/zamanlayıcı, Karışık, Twinkl). Ana oturum: hub + 17 sayfa `file://`
+konsol hatası/taşma yok, PWA çevrimdışı v12'de yeni oyunlar açılıyor, veri denetimi
+"Hata yok". Gerçek iPad / gerçek ses çıkışı test edilmedi.
+
+**Öğretmenin gözden geçirmesi gerekenler (📋 İçerik İnceleme ile):**
+- Yeni ~500 gramer maddesi + ~350 cümle (TASLAK). Şüpheli bırakılanlar: 7/U2
+  "do swimming" çeldiricisi (İng. İngilizcesinde geçer), 6/U5 "I felt boring",
+  "more fast/more small" türü çeldiriciler, kısa cevaplarda yanlış yardımcı fiil.
+- `data/verbs.js` Türkçe ayrımları: steal/ring "çalmak", shut/close, do/make,
+  take/get/buy.
+- Yazarak testte tr = en olan girdiler (Vietnam, pizza) cevabı ele veriyor — ileride
+  yazma modundan çıkarılabilir.
+
+**Sıradaki oturumun hedefi:** öğretmen geri bildirimi (İçerik İnceleme notları);
+Twinkl L6-15 için PDF gelirse Faz T2. Fırsat varsa: `css/setup.css` `.field span
+{display:block}` kuralı radyo kartı başlıklarını alt satıra itiyor (Fiil Halleri
+kendi CSS'inde düzeltti) — diğer oyunlar görsel test edilerek ortak düzeltme.

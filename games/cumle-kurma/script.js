@@ -506,7 +506,33 @@ function isAcceptable(attempt, tokens) {
     swapped[i + 1] = target[i - 1];
     if (arraysEqual(a, swapped)) return true;
   }
+  // Sondaki zaman ifadesi ya da when/if yan cümlesi başa alınabilir:
+  // "I go swimming on Sundays" = "On Sundays I go swimming".
+  for (var k = 2; k < target.length; k++) {
+    if (!isFrontable(target, k)) continue;
+    var moved = target.slice(k).concat(target.slice(0, k));
+    if (arraysEqual(a, moved)) return true;
+  }
   return false;
+}
+
+var FRONT_ALWAYS = ["every", "yesterday", "today", "tonight", "tomorrow", "last", "next", "when", "if", "after", "before"];
+var FRONT_NEXT = {
+  on: /^(mondays?|tuesdays?|wednesdays?|thursdays?|fridays?|saturdays?|sundays?|weekdays|the|my|her|his)$/,
+  at: /^(\d.*|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|night|noon|midnight|the|weekends)$/,
+  "in": /^(\d.*|the|january|february|march|april|may|june|july|august|september|october|november|december|summer|winter|spring|autumn)$/,
+  one: /^day$/,
+  "this": /^(morning|afternoon|evening|summer|winter|week|weekend|year|month)$/
+};
+function isFrontable(t, k) {
+  if (FRONT_ALWAYS.indexOf(t[k]) !== -1) return true;
+  var re = FRONT_NEXT[t[k]];
+  if (!re || k + 1 >= t.length || !re.test(t[k + 1])) return false;
+  // "in the" yalnızca zaman sözcüğüyle: "in the morning/future/19th century".
+  if ((t[k] === "in" || t[k] === "at" || t[k] === "on") && t[k + 1] === "the") {
+    return k + 2 < t.length && /^(morning|afternoon|evening|future|past|weekend|age|end|beginning|\d.*|summer|winter)$/.test(t[k + 2]);
+  }
+  return true;
 }
 
 checkBtn.addEventListener("click", function () {

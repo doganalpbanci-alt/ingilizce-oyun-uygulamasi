@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Parmakla Oyla - İngilizce Hub</title>
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/setup.css">
+<link rel="stylesheet" href="../../css/play.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="back-link" href="../../index.html">← Menüye Dön</a>
+<button id="sound-toggle" type="button" class="sound-toggle" aria-label="Sesi aç/kapat">🔊</button>
+
+<header class="hub-header po-header" id="po-header">
+  <h1>🖐️ Parmakla Oyla</h1>
+  <p class="tagline">Herkes düşünür, süre bitince bütün sınıf aynı anda parmağıyla cevabını gösterir!</p>
+</header>
+
+<main>
+
+  <!-- 1) Kurulum -->
+  <section id="screen-setup" class="screen">
+    <div class="panel">
+      <h2>Ayarlar</h2>
+
+      <div class="field">
+        <span>Ne soralım?</span>
+        <div class="mode-options po-two">
+          <label class="mode-option checked">
+            <input type="radio" name="content" value="kelime" checked>
+            <span class="mode-option-title">📖 Kelime anlamı</span>
+            <span class="mode-option-desc">4 şık · 1-4 parmak</span>
+          </label>
+          <label class="mode-option">
+            <input type="radio" name="content" value="gramer">
+            <span class="mode-option-title">🧱 Gramer (boşluk doldurma)</span>
+            <span class="mode-option-desc">3 şık · 1-3 parmak</span>
+          </label>
+        </div>
+      </div>
+
+      <label class="field">
+        <span>Sınıf / Seviye</span>
+        <select id="grade-select"></select>
+      </label>
+
+      <div class="field">
+        <span>Üniteler (bir veya daha fazla seçebilirsin)</span>
+        <div class="unit-toggle-row">
+          <button type="button" id="select-all-units" class="ghost-btn small">Tümünü Seç</button>
+          <button type="button" id="clear-all-units" class="ghost-btn small">Temizle</button>
+        </div>
+        <div id="unit-checkboxes" class="unit-checkboxes"></div>
+        <p id="pool-count" class="hint"></p>
+      </div>
+
+      <div class="field" id="type-field">
+        <span>Soru türleri (ikisini de seçersen karışık gelir)</span>
+        <div class="mode-options po-two">
+          <label class="mode-option checked">
+            <input type="checkbox" name="qtype" value="en-tr" checked>
+            <span class="mode-option-title">🇬🇧 → 🇹🇷 İngilizce → Türkçe</span>
+            <span class="mode-option-desc">İngilizce kelime, Türkçe şıklar</span>
+          </label>
+          <label class="mode-option checked">
+            <input type="checkbox" name="qtype" value="tr-en" checked>
+            <span class="mode-option-title">🇹🇷 → 🇬🇧 Türkçe → İngilizce</span>
+            <span class="mode-option-desc">Türkçe kelime, İngilizce şıklar</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="po-row">
+        <label class="field">
+          <span>Soru sayısı</span>
+          <select id="count-select">
+            <option value="10" selected>10 soru</option>
+            <option value="15">15 soru</option>
+            <option value="20">20 soru</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Düşünme süresi</span>
+          <select id="time-select">
+            <option value="5">5 saniye</option>
+            <option value="8" selected>8 saniye</option>
+            <option value="12">12 saniye</option>
+          </select>
+        </label>
+      </div>
+
+      <label class="mode-option po-auto">
+        <input type="checkbox" id="auto-reveal">
+        <span class="mode-option-title">Cevabı otomatik aç</span>
+        <span class="mode-option-desc">"✋ Göster!" sonrası doğru şık kendiliğinden açılır. Kapalıysa sınıfa bakıp "Cevabı Aç"a sen basarsın.</span>
+      </label>
+
+      <p id="setup-error" class="error-text" hidden></p>
+      <button id="start-btn" type="button" class="primary-btn">Başla!</button>
+    </div>
+  </section>
+
+  <!-- 2) Oyun -->
+  <section id="screen-play" class="screen po-play" hidden>
+    <div class="po-top">
+      <span class="play-chip">Soru <strong id="q-index">1</strong> / <strong id="q-total">10</strong></span>
+      <span class="play-chip po-phase" id="phase-chip">🤔 Düşün…</span>
+      <button type="button" class="ghost-btn small" data-action="back-to-setup">← Çık</button>
+    </div>
+
+    <div class="po-timer-wrap">
+      <div class="timer-track po-timer-track"><div id="timer-bar" class="timer-bar po-timer-bar"></div></div>
+      <span id="timer-num" class="po-timer-num">8</span>
+    </div>
+
+    <div class="po-question">
+      <p id="q-label" class="po-label"></p>
+      <p id="q-prompt" class="po-prompt"></p>
+      <button type="button" id="speak-btn" class="po-speak" aria-label="Sesli oku" hidden>🔊</button>
+    </div>
+
+    <div id="options" class="po-options"></div>
+
+    <div class="po-controls">
+      <div id="tally" class="po-tally" hidden>
+        <span class="po-tally-label">Sınıf nasıldı?</span>
+        <button type="button" class="po-tally-btn good" data-tally="good">✅ Çoğunluk doğru</button>
+        <button type="button" class="po-tally-btn half" data-tally="half">🤏 Yarısı</button>
+        <button type="button" class="po-tally-btn low" data-tally="low">❌ Azı</button>
+      </div>
+      <div class="po-main-btns">
+        <button type="button" id="skip-btn" class="ghost-btn">⏩ Süreyi Bitir</button>
+        <button type="button" id="reveal-btn" class="primary-btn po-big" hidden>👀 Cevabı Aç</button>
+        <button type="button" id="next-btn" class="primary-btn po-big" hidden>Sonraki ▶</button>
+      </div>
+      <p class="po-keys hint">Boşluk / Enter: sonraki adım</p>
+    </div>
+
+    <div id="show-overlay" class="po-overlay" hidden>
+      <div class="po-overlay-inner">✋ Göster!</div>
+    </div>
+  </section>
+
+  <!-- 3) Bitiş -->
+  <section id="screen-end" class="screen" hidden>
+    <div class="panel champion-panel">
+      <div class="champion-emoji">🖐️</div>
+      <h2 id="end-title">Tur bitti!</h2>
+      <p id="end-summary"></p>
+      <div id="end-stats" class="po-stats"></div>
+      <div id="end-review" class="po-review"></div>
+      <div class="btn-row" style="justify-content: center;">
+        <button type="button" class="ghost-btn" data-action="back-to-setup">← Ayarlar</button>
+        <button id="retry-btn" type="button" class="primary-btn po-retry" hidden>🔁 Bunları Tekrar Sor</button>
+        <button id="restart-btn" type="button" class="primary-btn">Yeni Tur</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div id="confetti-container" class="confetti-container"></div>
+
+<script src="../../data/curriculum.js"></script>
+<script src="../../data/twinkl.js"></script>
+<script src="../../data/grammar.js"></script>
+<script src="../../data/twinkl-grammar.js"></script>
+<script src="../../js/shared-setup.js"></script>
+<script src="../../js/shared-sound.js"></script>
+<script src="../../js/shared-play.js"></script>
+<script src="../../js/shared-speech.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

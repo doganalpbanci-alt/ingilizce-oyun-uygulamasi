@@ -248,7 +248,7 @@ function renderWordList() {
   document.getElementById("word-list").innerHTML = state.words.map(function (w, i) {
     return (
       '<li class="word-item' + (w.found ? " found" : "") + '" data-index="' + i + '">' +
-        "<span>" + w.original + "</span>" +
+        '<span lang="en">' + w.original + "</span>" +
         '<span class="tr">' + w.tr + "</span>" +
       "</li>"
     );

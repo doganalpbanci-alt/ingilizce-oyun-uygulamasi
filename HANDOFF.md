@@ -203,6 +203,39 @@ Backlog (yeni maddeler oturumlar ilerledikçe buraya eklenecek):
       seçici şu an tek seviye; MEB tarafında da 5. ve 6. sınıf birlikte
       seçilemiyor
 
+### Faz 4 — Sınıf gerçeklerine uyum + kelime çalışması (2026-12-21)
+**Durum: 🟡 Sürüyor**
+
+Kaynak: öğretmenin ders sistemi (ders-paketi / lgs-etut / sinif-gozlemi /
+veli-raporu skill'leri) incelendi. Hub'a yansıyan sınıf kuralları:
+- **Sırada eşli/grup etkinlik yok; el kaldırmaya dayalı format yok** →
+  "herkes aynı anda cevaplar" (parmakla oylama, yaz-sonra-göster, koro).
+  Takım modu isteğe bağlı kalır, varsayılan bireysel.
+- **LGS:** öğrenciler bildikleri fiilin V2/V3'ünü tanımıyor (etütlere 2026-11-18'de
+  "fiilin yalın hâli" bölümü eklenmiş) → fiil halleri veritabanı + oyunu.
+- **Özel ders:** bireysel, Twinkl, öğrenciler L1 → L2-L3 geçişinde → tek
+  kişilik kelime çalışması (tekrar sistemi) öncelikli.
+- Twinkl L6-15 (Faz T2/T3) **hâlâ kaynak PDF bekliyor**, bu fazda yok.
+
+İş paketleri (her biri ayrı alt oturum, ayrı klasör; ortak dosyaları ana
+oturum birleştirir):
+- [ ] **4.1 🖐️ Parmakla Oyla** (`games/parmakla-oyla`, kelime + gramer) —
+      tahtada 4 numaralı büyük şık, 3-2-1 geri sayım, bütün sınıf parmakla
+      gösterir, sonra cevap açılır. Puan yok/isteğe bağlı.
+- [ ] **4.2 ✍️ Yaz ve Göster** (`games/yaz-goster`, yazım) — Türkçe ipucu +
+      süre, herkes defterine/mini tahtasına yazar, "Göster" ile doğru yazım
+      harf harf açılır ve sesli okunur.
+- [ ] **4.3 🔁 Fiil Halleri** (`data/verbs.js` + `games/fiil-halleri`, gramer)
+      — düzensiz fiiller V1/V2/V3 + Türkçe; V2/V3'ten yalın hâli bulma,
+      cümle içinde tanıma (LGS biçimi).
+- [ ] **4.4 📚 Kelime Kartları → kelime çalışma** — Leitner kutuları
+      (Biliyorum/Tekrar), "zor kelimeler" destesi, yazarak/seçmeli test,
+      ünite bazında ilerleme (localStorage, öğrenci adı yok).
+- [ ] **4.5 Veri denetim aracı** (`tools/veri-denetimi.js`, node) — CLAUDE.md
+      kurallarını (aynı Türkçe çakışması, ≤12 kelime, tek `___`, id/başlık
+      eşleşmesi) tek komutla denetler.
+- [ ] **4.6 Birleştirme** — registry, `sw.js`, README/CLAUDE.md, uçtan uca test.
+
 ---
 
 # B) Twinkl ESL Curriculum Entegrasyonu (Özel Dersler)

@@ -81,7 +81,7 @@ document.getElementById("start-btn").addEventListener("click", function () {
 function buildDeck() {
   var deck = [];
   state.pairs.forEach(function (pair, index) {
-    deck.push({ pairId: index, text: pair.en });
+    deck.push({ pairId: index, text: pair.en, en: true });
     deck.push({ pairId: index, text: pair.tr });
   });
   return shuffle(deck);
@@ -101,6 +101,7 @@ function renderBoard() {
     var label = document.createElement("span");
     label.className = "card-label";
     label.textContent = card.text;
+    if (card.en) label.lang = "en";
     btn.appendChild(label);
 
     btn.addEventListener("click", onCardClick);

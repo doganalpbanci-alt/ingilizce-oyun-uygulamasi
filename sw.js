@@ -18,7 +18,7 @@
  * Yeni dosya eklendiğinde PRECACHE listesini ve CACHE_VERSION'ı güncelle.
  */
 
-var CACHE_VERSION = "v12";
+var CACHE_VERSION = "v13";
 var CACHE_NAME = "ingilizce-hub-" + CACHE_VERSION;
 
 var PRECACHE = [
@@ -66,6 +66,9 @@ var PRECACHE = [
   "games/yaz-goster/index.html",
   "games/yaz-goster/script.js",
   "games/yaz-goster/style.css",
+  "games/kelime-tombala/index.html",
+  "games/kelime-tombala/script.js",
+  "games/kelime-tombala/style.css",
   "games/fiil-halleri/index.html",
   "games/fiil-halleri/script.js",
   "games/fiil-halleri/style.css",
@@ -74,19 +77,15 @@ var PRECACHE = [
   "games/kelime-carki/style.css",
   "games/cumle-kurma/index.html",
   "games/cumle-kurma/script.js",
-  "games/cumle-kurma/sounds.js",
   "games/cumle-kurma/style.css",
   "games/adam-asmaca/index.html",
   "games/adam-asmaca/script.js",
-  "games/adam-asmaca/sounds.js",
   "games/adam-asmaca/style.css",
   "games/ciz-bakalim/index.html",
   "games/ciz-bakalim/script.js",
-  "games/ciz-bakalim/sounds.js",
   "games/ciz-bakalim/style.css",
   "games/kelime-avi/index.html",
   "games/kelime-avi/script.js",
-  "games/kelime-avi/sounds.js",
   "games/kelime-avi/style.css",
   "games/kelime-eslestirme/index.html",
   "games/kelime-eslestirme/script.js",
@@ -96,11 +95,9 @@ var PRECACHE = [
   "games/kelime-kartlari/style.css",
   "games/kelime-turnuvasi/index.html",
   "games/kelime-turnuvasi/script.js",
-  "games/kelime-turnuvasi/sounds.js",
   "games/kelime-turnuvasi/style.css",
   "games/kelime-yakala/index.html",
   "games/kelime-yakala/script.js",
-  "games/kelime-yakala/sounds.js",
   "games/kelime-yakala/style.css"
 ];
 

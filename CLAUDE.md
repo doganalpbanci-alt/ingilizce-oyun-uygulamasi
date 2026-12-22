@@ -58,7 +58,7 @@ Bunlar hiçbir zaman ihlal edilmemeli — yeni oyun/pratik eklerken de geçerli:
   tarayıcılar güvenlik gereği yerel dosya okuma isteklerini ve modülleri
   engeller.
 - Her oyun/pratik **bağımsızdır**: kendi `index.html` / `style.css` /
-  `script.js` (+ gerekiyorsa `sounds.js`) dosyaları. Sınıf/ünite seçimi
+  `script.js` dosyaları. Sınıf/ünite seçimi
   oyunun *içinde* yapılır (öğretmen sınıf değiştirdikçe).
 - Ses efektleri Web Audio API ile kod içinde üretilir (ses dosyası yok,
   telif sorunu yok, offline çalışır).
@@ -86,7 +86,7 @@ js/shared-speech.js   HubSpeech: İngilizce sesli okuma (cihaz sesi; yoksa düğ
 js/hub.js             Kartları kategoriye + beceriye (skill) göre çizer
 js/pwa.js             Service worker kaydı (file:// korumalı)
 manifest.json, sw.js, icons/
-games/<ad>/           Her biri: index.html + style.css + script.js (+ sounds.js)
+games/<ad>/           Her biri: index.html + style.css + script.js
 ```
 
 ## Kelime veritabanı (`data/curriculum.js`)
@@ -125,12 +125,12 @@ review dersi olduğu için veriye girmez** → seviye başına 10 ders.
 
 | Seviye | CEFR | Ders | Kelime | Cümle |
 |---|---|---|---|---|
-| Level 1 | A1 | 10 | 111 | 34 |
-| Level 2 | A1 | 10 | 112 | 31 |
-| Level 3 | A1-A2 | 10 | 119 | 29 |
-| Level 4 | A1-A2 | 10 | 116 | 30 |
-| Level 5 | A1-A2 | 10 | 119 | 30 |
-| **Toplam** | | **50** | **577** | **154** |
+| Level 1 | A1 | 10 | 111 | 80 |
+| Level 2 | A1 | 10 | 112 | 80 |
+| Level 3 | A1-A2 | 10 | 119 | 80 |
+| Level 4 | A1-A2 | 10 | 116 | 80 |
+| Level 5 | A1-A2 | 10 | 119 | 80 |
+| **Toplam** | | **50** | **577** | **400** |
 
 Level 6-15 henüz girilmedi (bkz. `HANDOFF.md` Faz T2/T3).
 
@@ -198,12 +198,13 @@ Veri girdikten sonra **`node tools/veri-denetimi.js`** çalıştır: aynı Türk
 çakışması, tekrar eden kelime, ≤12 kelime, geçersiz `structure`, ünite id/başlık
 eşleşmesi, tek `___` ve tekrarsız şıklar, VERBS tekilliği. Hata varsa çıkış 1.
 
-## Mevcut içerik (15 oyun + 2 araç)
+## Mevcut içerik (16 oyun + 2 araç)
 
 | Ad | Klasör | Skill | Not |
 |---|---|---|---|
 | 🖐️ Parmakla Oyla | `parmakla-oyla` | kelime, gramer | Bütün sınıf aynı anda parmakla cevaplar (el kaldırma yok). Öğretmen "çoğu/yarısı/azı" işaretler → sonda tekrar listesi + "Bunları Tekrar Sor". |
 | ✍️ Yaz ve Göster | `yaz-goster` | yazim | Herkes kâğıda yazar, birlikte gösterir; doğru yazım harf harf açılır. Dikte modu (HubSpeech). Zorlanılan kelimelerle tekrar turu. |
+| 🎱 Kelime Tombala | `kelime-tombala` | kelime | Öğrenciler tahtadaki listeden kâğıda 3×3/4×4 kart yazar; tahta Türkçe anlamı ya da sesli İngilizcesini çeker (elle/otomatik). Kontrol ekranı: 1. Çinko → 2. Çinko → Tombala. localStorage yok. |
 | 🔁 Fiil Halleri | `fiil-halleri` | gramer | `VERBS` kullanır, unit picker yok (A1/A2/B1 seviye seçimi). 3 mod: Yalın Hâli Bul (LGS), Üçlüyü Tamamla (öğrenci hatası çeldiriciler), Hızlı Kartlar. Tek kişi + takımlı. |
 | ⚡ Doğru mu Yanlış mı? | `dogru-yanlis` | kelime, gramer | Süreli hızlı karar, seri çarpanı, rekor (localStorage). Klavye ← →. |
 | 🧱 Gramer Kulesi | `gramer-kulesi` | gramer | `GRAMMAR` kullanır. Doğru = kuleye blok. Tek kişi + takımlı (2-6 takım). |
@@ -220,8 +221,9 @@ eşleşmesi, tek `___` ve tekrarsız şıklar, VERBS tekilliği. Hata varsa çı
 | 📋 İçerik İnceleme | `icerik-inceleme` | kelime, cumle-kurma, gramer | Araç (öğretmen): kelime/cümle/gramer listesi, ⚑ işaret + not (localStorage `hub-review-flags`), "Notları Kopyala" metni, yazdırma. |
 | 📚 Kelime Kartları | `kelime-kartlari` | kelime | Araç: liste + Leitner kartları (Biliyorum/Tekrar, 5 kutu) + çoktan seçmeli/yazarak test + ünite ilerlemesi + ⭐ Zor Kelimeler. localStorage `hub-kk-leitner` (anahtar `meb|twinkl` + en + tr; öğrenci adı yok). |
 
-İlk 6 sesli oyun kendi `sounds.js`'lerini kullanıyor (hepsi `hub-muted`
-anahtarını paylaşır); yeni oyunlar `js/shared-sound.js` kullanır.
+Bütün oyunlar `js/shared-sound.js` (HubSound) kullanır; oyun başına `sounds.js`
+yok (2026-12-22'de eski 6 oyun taşındı). HubSound ilk dokunuşta/tuşta iOS ses
+kilidini kendisi açar (`unlock()`), "Sesi Etkinleştir" düğmesine gerek yok.
 `skill` tek kod ya da dizi olabilir (`["kelime", "gramer"]`); hub sekmeleri
 `SKILL_LABELS` sırasıyla dizilir.
 
@@ -233,7 +235,7 @@ anahtarını paylaşır); yeni oyunlar `js/shared-sound.js` kullanır.
   ulaşmayabilir. Bunun için `new Request(url, {cache: "no-cache"})`
   kullanılıyor — sakın düz `fetch(request)`'e geri dönme.
 - **Yeni dosya eklenince:** `sw.js` içindeki `PRECACHE` listesine ekle **ve**
-  `CACHE_VERSION`'ı artır (şu an `v12`). İkisi de yapılmazsa yeni dosya
+  `CACHE_VERSION`'ı artır (şu an `v13`). İkisi de yapılmazsa yeni dosya
   önbelleğe girmez / eski sürüm servis edilmeye devam eder. (Sadece mevcut
   bir dosyayı düzenlediysen sürüm artırmak şart değil — network-first
   strateji güncel sürümü zaten taşır.)
@@ -241,7 +243,7 @@ anahtarını paylaşır); yeni oyunlar `js/shared-sound.js` kullanır.
 ## Yeni oyun/pratik ekleme deseni
 
 1. `games/` altında yeni bir klasör aç.
-2. İçine `index.html`, `style.css`, `script.js` koy (gerekiyorsa `sounds.js`).
+2. İçine `index.html`, `style.css`, `script.js` koy.
    Stil sırası: `../../css/style.css` → `../../css/setup.css` →
    `../../css/play.css` → kendi `style.css`'in. Veri için
    `../../data/curriculum.js` + `twinkl.js` (gramer için `grammar.js` +

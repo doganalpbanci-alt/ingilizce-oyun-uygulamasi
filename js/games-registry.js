@@ -41,6 +41,17 @@ var GAMES = [
     tags: ["Tüm sınıf", "Dikte", "Yazım"]
   },
   {
+    id: "kelime-tombala",
+    title: "Kelime Tombala",
+    description: "Herkes tahtadaki listeden kendi kartını kâğıda yazar; Türkçe anlam ya da sesli kelime çekildikçe İngilizcesini karalar. Çinkolar ve Tombala kontrol ekranıyla sınıfça doğrulanır.",
+    icon: "🎱",
+    path: "games/kelime-tombala/index.html",
+    color: "#059669",
+    category: "oyun",
+    skill: "kelime",
+    tags: ["Tüm sınıf", "Kâğıt-kalem", "Hazırlıksız"]
+  },
+  {
     id: "fiil-halleri",
     title: "Fiil Halleri",
     description: "build – built – built: cümledeki geçmiş zaman fiilinin yalın hâlini bul, eksik hâli tamamla ya da hızlı kartlarla V1-V2-V3 çalış. LGS'ye uygun.",

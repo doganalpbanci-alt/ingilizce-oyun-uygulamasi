@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Kelime Tombala - İngilizce Hub</title>
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/setup.css">
+<link rel="stylesheet" href="../../css/play.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="back-link" href="../../index.html">← Menüye Dön</a>
+<button id="sound-toggle" type="button" class="sound-toggle" aria-label="Sesi aç/kapat">🔊</button>
+
+<header class="hub-header kt-header">
+  <h1>🎱 Kelime Tombala</h1>
+  <p class="tagline">Herkes listeden kendi kartını kâğıda yazar; anlam çıkınca İngilizcesini karalar. Çinko! Tombala!</p>
+</header>
+
+<main>
+
+  <!-- 1) Kurulum -->
+  <section id="screen-setup" class="screen">
+    <div class="panel">
+      <h2>Ayarlar</h2>
+
+      <label class="field">
+        <span>Sınıf / Seviye</span>
+        <select id="grade-select"></select>
+      </label>
+
+      <div class="field">
+        <span>Üniteler (bir veya daha fazla seçebilirsin)</span>
+        <div class="unit-toggle-row">
+          <button type="button" id="select-all-units" class="ghost-btn small">Tümünü Seç</button>
+          <button type="button" id="clear-all-units" class="ghost-btn small">Temizle</button>
+        </div>
+        <div id="unit-checkboxes" class="unit-checkboxes"></div>
+        <p id="word-count" class="hint"></p>
+      </div>
+
+      <div class="kt-two-col">
+        <label class="field">
+          <span>Kart boyu</span>
+          <select id="card-select">
+            <option value="3" selected>3 × 3 (9 kelime)</option>
+            <option value="4">4 × 4 (16 kelime)</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Tahtadaki liste</span>
+          <select id="list-select">
+            <option value="12">12 kelime</option>
+            <option value="16" selected>16 kelime</option>
+            <option value="20">20 kelime</option>
+            <option value="24">24 kelime</option>
+          </select>
+        </label>
+      </div>
+      <p class="hint kt-hint-tight">Liste, kart boyundan en az 3 kelime uzun olmalı — herkesin kartı farklı olsun.</p>
+
+      <div class="field">
+        <span>Çekilişte ne görünsün?</span>
+        <div class="mode-options">
+          <label class="mode-option">
+            <input type="radio" name="call-mode" value="tr" checked>
+            <span class="mode-option-title">🇹🇷 Türkçe anlam göster</span>
+            <span class="mode-option-desc">Tahtada Türkçesi çıkar, öğrenciler kartındaki İngilizcesini karalar.</span>
+          </label>
+          <label class="mode-option kt-speech-option" hidden>
+            <input type="radio" name="call-mode" value="audio">
+            <span class="mode-option-title">🎧 İngilizcesini sesli oku</span>
+            <span class="mode-option-desc">Kelime sesli okunur, tahtada yazmaz. Ses efektleri kapalı olsa da okunur.</span>
+          </label>
+          <label class="mode-option kt-speech-option" hidden>
+            <input type="radio" name="call-mode" value="both">
+            <span class="mode-option-title">🇹🇷 + 🎧 İkisi birden</span>
+            <span class="mode-option-desc">Türkçesi yazar ve İngilizcesi sesli okunur.</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="kt-two-col">
+        <label class="field">
+          <span>Otomatik çekiliş</span>
+          <select id="auto-select">
+            <option value="0" selected>Kapalı (düğmeyle)</option>
+            <option value="8">8 saniyede bir</option>
+            <option value="12">12 saniyede bir</option>
+            <option value="20">20 saniyede bir</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Kâğıda yazma süresi</span>
+          <select id="write-select">
+            <option value="0">Sayaç yok</option>
+            <option value="60">1 dakika</option>
+            <option value="120" selected>2 dakika</option>
+            <option value="180">3 dakika</option>
+          </select>
+        </label>
+      </div>
+
+      <p id="setup-error" class="error-text" hidden></p>
+      <button id="start-btn" type="button" class="primary-btn">Listeyi Göster</button>
+    </div>
+  </section>
+
+  <!-- 2) Kâğıda yaz -->
+  <section id="screen-write" class="screen kt-wide" hidden>
+    <div class="play-topbar">
+      <span class="play-chip" id="write-chip"></span>
+      <span class="play-chip kt-countdown" id="write-time" hidden></span>
+      <button type="button" class="ghost-btn small" data-action="back-to-setup">← Çık</button>
+    </div>
+
+    <div class="play-card kt-write-card">
+      <p class="kt-instruction" id="write-instruction"></p>
+      <div id="write-grid" class="kt-list-grid" lang="en"></div>
+      <div class="kt-write-actions">
+        <button type="button" id="begin-calls-btn" class="primary-btn kt-big-btn">🎱 Çekilişi Başlat</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3) Çekiliş -->
+  <section id="screen-call" class="screen kt-wide" hidden>
+    <div class="play-topbar">
+      <span class="play-chip" id="call-count"></span>
+      <span class="play-chip kt-prize-chip" id="prize-chip"></span>
+      <button type="button" class="ghost-btn small" data-action="back-to-setup">← Çık</button>
+    </div>
+
+    <div class="kt-call-layout">
+      <div class="play-card kt-call-card" id="call-card">
+        <p class="kt-call-label" id="call-label">Hazır mısınız?</p>
+        <p class="kt-call-text" id="call-text">🎱</p>
+        <p class="kt-call-sub" id="call-sub">Sıradaki kelime için düğmeye bas.</p>
+
+        <div class="timer-track kt-auto-track" id="auto-track" hidden><div id="auto-bar" class="timer-bar kt-auto-bar"></div></div>
+
+        <div class="kt-call-actions">
+          <button type="button" id="next-btn" class="primary-btn kt-big-btn">▶ Kelime Çek</button>
+          <button type="button" id="replay-btn" class="ghost-btn" hidden>🔊 Tekrar</button>
+          <button type="button" id="pause-btn" class="ghost-btn" hidden>⏸ Duraklat</button>
+        </div>
+        <p class="hint kt-kbd-hint">Boşluk / Enter: sıradaki kelime</p>
+      </div>
+
+      <aside class="play-card kt-side">
+        <p class="kt-side-count"><strong id="side-called">0</strong><span> / <span id="side-total">0</span> çekildi</span></p>
+        <ol class="kt-prize-steps" id="prize-steps"></ol>
+        <button type="button" id="check-btn" class="primary-btn kt-check-btn">✅ Kontrol</button>
+        <p class="kt-side-tip">Biri "Çinko!" ya da "Tombala!" deyince bas.</p>
+        <button type="button" id="history-btn" class="ghost-btn small" aria-expanded="false">📜 Çekilenler</button>
+        <ol id="history-list" class="kt-history" lang="en" hidden></ol>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 4) Kontrol -->
+  <section id="screen-check" class="screen kt-wide" hidden>
+    <div class="play-topbar">
+      <span class="play-chip" id="check-chip"></span>
+      <button type="button" class="ghost-btn small" data-action="back-to-setup">← Çık</button>
+    </div>
+
+    <div class="play-card kt-check-card">
+      <h2 class="kt-check-title" id="check-title"></h2>
+      <p class="kt-check-desc" id="check-desc"></p>
+      <ol id="check-list" class="kt-check-list"></ol>
+      <div class="kt-check-actions">
+        <button type="button" id="confirm-btn" class="primary-btn kt-big-btn"></button>
+        <button type="button" id="not-yet-btn" class="ghost-btn">↩ Henüz değil, devam</button>
+        <button type="button" id="finish-btn" class="ghost-btn">🏁 Yeni Oyun</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5) Bitiş -->
+  <section id="screen-end" class="screen kt-wide" hidden>
+    <div class="panel champion-panel">
+      <div class="champion-emoji" id="end-emoji">🎉</div>
+      <h2 id="end-title">Tombala!</h2>
+      <p id="end-summary"></p>
+      <ol id="end-list" class="kt-check-list kt-end-list"></ol>
+      <div class="btn-row kt-end-buttons">
+        <button type="button" class="ghost-btn" data-action="back-to-setup">← Ayarlar</button>
+        <button type="button" id="same-list-btn" class="ghost-btn">🔁 Aynı listeyle yeniden</button>
+        <button type="button" id="new-list-btn" class="primary-btn">🆕 Yeni liste</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div id="confetti-container" class="confetti-container"></div>
+
+<script src="../../data/curriculum.js"></script>
+<script src="../../data/twinkl.js"></script>
+<script src="../../js/shared-setup.js"></script>
+<script src="../../js/shared-sound.js"></script>
+<script src="../../js/shared-play.js"></script>
+<script src="../../js/shared-speech.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

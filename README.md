@@ -23,6 +23,7 @@ Hiçbir kurulum, sunucu veya internet bağlantısı gerekmez.
 |---|---|---|
 | 🖐️ Parmakla Oyla | Kelime, Gramer | Bütün sınıf aynı anda cevaplar: süre bitince herkes şıkkın numarasını parmağıyla gösterir. Sonda tekrar edilecekler listesi. |
 | ✍️ Yaz ve Göster | Yazım | Türkçesi çıkar ya da kelime sesli okunur; herkes kâğıda yazar, birlikte gösterir; doğru yazım harf harf açılır. |
+| 🎱 Kelime Tombala | Kelime | Herkes listeden kendi kartını kâğıda yazar; tahta Türkçe anlamı ya da sesli kelimeyi çeker. Çinko ve Tombala sınıfça kontrol edilir. |
 | 🔁 Fiil Halleri | Gramer | Düzensiz fiiller V1-V2-V3: cümledeki geçmiş biçimden yalın hâli bul, eksik hâli tamamla, hızlı kartlar. LGS odaklı. |
 | ⚡ Doğru mu Yanlış mı? | Kelime, Gramer | Süreye karşı hızlı karar: eşleşme / cümle doğru mu? Seri çarpanı, cihazda rekor. |
 | 🧱 Gramer Kulesi | Gramer | Boşluğa doğru kalıbı seç, kuleni yükselt. Yanlışta kısa Türkçe kural. Tek kişi + takımlı. |

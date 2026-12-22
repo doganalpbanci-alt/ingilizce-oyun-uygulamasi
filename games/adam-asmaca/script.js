@@ -28,16 +28,7 @@ function isLetter(ch) {
 
 /* ---------- Sound toggle ---------- */
 
-function refreshSoundToggleIcon() {
-  soundToggleBtn.textContent = SoundManager.isMuted() ? "🔇" : "🔊";
-}
-
-soundToggleBtn.addEventListener("click", function () {
-  SoundManager.setMuted(!SoundManager.isMuted());
-  refreshSoundToggleIcon();
-});
-
-refreshSoundToggleIcon();
+HubSound.bindToggle(soundToggleBtn);
 
 /* ---------- Setup ---------- */
 
@@ -206,13 +197,13 @@ function guessLetter(letter) {
   }
 
   if (inWord) {
-    SoundManager.playHit();
+    HubSound.hit();
     renderWord();
     if (wordSolved()) finishRound(true);
     return;
   }
 
-  SoundManager.playMiss();
+  HubSound.miss();
   state.wrongCount++;
   document.getElementById("lives-left").textContent = Math.max(MAX_WRONG - state.wrongCount, 0);
 
@@ -235,12 +226,12 @@ function finishRound(won) {
   if (won) {
     state.solved++;
     state.streak++;
-    SoundManager.playWin();
+    HubSound.solved();
     resultText.innerHTML = '🎉 Bravo! Kelime: <span class="answer" lang="en">' + state.word.en.toUpperCase() + "</span>";
   } else {
     state.failed++;
     state.streak = 0;
-    SoundManager.playLose();
+    HubSound.lose();
     renderWord(true);
     document.getElementById("face-alive").classList.remove("shown");
     document.getElementById("face-dead").classList.add("shown");

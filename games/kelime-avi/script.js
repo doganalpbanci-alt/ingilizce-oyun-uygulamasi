@@ -37,16 +37,7 @@ function randomLetter() {
 
 /* ---------- Sound ---------- */
 
-function refreshSoundToggleIcon() {
-  soundToggleBtn.textContent = SoundManager.isMuted() ? "🔇" : "🔊";
-}
-
-soundToggleBtn.addEventListener("click", function () {
-  SoundManager.setMuted(!SoundManager.isMuted());
-  refreshSoundToggleIcon();
-});
-
-refreshSoundToggleIcon();
+HubSound.bindToggle(soundToggleBtn);
 
 /* ---------- Setup ---------- */
 
@@ -348,7 +339,7 @@ function commitSelection(cells) {
   }
 
   if (!match) {
-    SoundManager.playWrong();
+    HubSound.wrong();
     return;
   }
 
@@ -358,7 +349,7 @@ function commitSelection(cells) {
     var el = cellAt(p.r, p.c);
     if (el) el.classList.add("found");
   });
-  SoundManager.playFound();
+  HubSound.found();
 
   document.getElementById("found-count").textContent = state.foundCount;
   renderWordList();
@@ -378,7 +369,7 @@ function winPuzzle() {
   stopTimer();
   document.getElementById("final-time").textContent = elapsedText();
   document.getElementById("win-banner").hidden = false;
-  SoundManager.playWin();
+  HubSound.win();
   triggerConfetti();
 }
 

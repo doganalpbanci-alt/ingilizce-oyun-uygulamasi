@@ -175,6 +175,11 @@ textarea {
   vertical-align: middle;
 }
 
+/* `.field span` (alan etiketi) iç içe span'lere de işliyordu: radyo düğmesi
+   başlığın üstünde ayrı satırda kalıyor, onay kutusu metni 6px kayıyordu. */
+.field .mode-option-title { display: inline; margin-bottom: 0; }
+.field .unit-checkbox span { margin-bottom: 0; }
+
 .mode-option-desc {
   display: block;
   margin-top: 6px;

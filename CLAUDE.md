@@ -125,12 +125,12 @@ review dersi olduğu için veriye girmez** → seviye başına 10 ders.
 
 | Seviye | CEFR | Ders | Kelime | Cümle |
 |---|---|---|---|---|
-| Level 1 | A1 | 10 | 111 | 34 |
-| Level 2 | A1 | 10 | 112 | 31 |
-| Level 3 | A1-A2 | 10 | 119 | 29 |
-| Level 4 | A1-A2 | 10 | 116 | 30 |
-| Level 5 | A1-A2 | 10 | 119 | 30 |
-| **Toplam** | | **50** | **577** | **154** |
+| Level 1 | A1 | 10 | 111 | 80 |
+| Level 2 | A1 | 10 | 112 | 80 |
+| Level 3 | A1-A2 | 10 | 119 | 80 |
+| Level 4 | A1-A2 | 10 | 116 | 80 |
+| Level 5 | A1-A2 | 10 | 119 | 80 |
+| **Toplam** | | **50** | **577** | **400** |
 
 Level 6-15 henüz girilmedi (bkz. `HANDOFF.md` Faz T2/T3).
 

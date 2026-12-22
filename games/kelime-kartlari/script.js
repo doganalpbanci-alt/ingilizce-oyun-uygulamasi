@@ -473,6 +473,9 @@ document.getElementById("start-test-btn").addEventListener("click", function () 
 
 function startTest(type, words) {
   generation++;
+  // Yazarak testte Türkçesi cevabı ele veren girdiler (Vietnam, pizza,
+  // "tablet bilgisayar") atlanır.
+  if (type === "type") words = words.filter(function (w) { return !givesAway(w); });
   state.test = { type: type, queue: words, index: 0, score: 0, missed: [], answered: false, hints: 0 };
   testSetupEl.hidden = true;
   testResultEl.hidden = true;
@@ -490,6 +493,11 @@ function normalize(s) {
     .replace(/[.!?]+$/, "")
     .replace(/\s+/g, " ")
     .trim();
+}
+
+function givesAway(w) {
+  var en = normalize(w.en), tr = normalize(w.tr);
+  return (" " + tr.replace(/[(),;]/g, " ") + " ").indexOf(" " + en + " ") !== -1;
 }
 
 function acceptedAnswers(en) {

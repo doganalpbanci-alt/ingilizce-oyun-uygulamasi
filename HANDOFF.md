@@ -239,6 +239,21 @@ oturum birleştirir):
       MEB: ünite başına 7 madde → 10, 5 cümle → 8. Hepsi TASLAK.
 - [x] **4.6 Birleştirme** — registry, `sw.js`, README/CLAUDE.md, uçtan uca test.
 
+### Faz 5 — Bakım + yeni sınıf oyunu (2026-12-22)
+**Durum: 🟡 Sürüyor** — Faz 4 PR #3 ile main'e alındı, canlı sitede doğrulandı.
+
+- [ ] **5.1 🎱 Kelime Tombala** (`games/kelime-tombala`, kelime) — öğrenciler
+      tahtadaki listeden 9 kelimeyi kâğıda yazar; tahta Türkçe anlamı (ya da sesli
+      İngilizcesini) çağırır, herkes kendi kâğıdında işaretler. Bireysel, aynı anda,
+      hazırlıksız ("Ekstra Vaktin Var mı?" için de uygun).
+- [ ] **5.2 Ses birleştirme** — eski 6 oyunun `sounds.js`'i `js/shared-sound.js`'e
+      taşınır; iOS ses kilidi (ilk dokunuşta AudioContext açma) ortak katmanda.
+- [x] **5.3 `.field span` düzeltmesi** (`css/setup.css`) — radyo kartı başlıkları
+      alt satıra iniyor; bütün oyunlar görsel test edilerek ortak düzeltme.
+- [x] **5.4 Kelime Kartları:** yazarak testte tr = en olan girdiler (Vietnam,
+      pizza) atlanır.
+- [x] **5.5 Belgeler** — CLAUDE.md Twinkl tablosundaki eski cümle sayıları.
+
 ---
 
 # B) Twinkl ESL Curriculum Entegrasyonu (Özel Dersler)

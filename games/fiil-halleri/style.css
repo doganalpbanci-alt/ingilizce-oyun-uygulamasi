@@ -9,7 +9,6 @@
 .fh-regular-toggle small { color: var(--muted); font-weight: 500; }
 /* css/setup.css'teki `.field span { display: block }` başlığı radyo düğmesinin
    altına itiyor (diğer oyunlarda da aynı); burada satır içine alınır. */
-.field .mode-option-title { display: inline; margin-bottom: 0; }
 #verb-count { margin-top: 8px; }
 
 .fh-two { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }

@@ -43,16 +43,7 @@ var shuffle = HubSetup.shuffle;
 
 /* ---------- Sound toggle ---------- */
 
-function refreshSoundToggleIcon() {
-  soundToggleBtn.textContent = SoundManager.isMuted() ? "🔇" : "🔊";
-}
-
-soundToggleBtn.addEventListener("click", function () {
-  SoundManager.setMuted(!SoundManager.isMuted());
-  refreshSoundToggleIcon();
-});
-
-refreshSoundToggleIcon();
+HubSound.bindToggle(soundToggleBtn);
 
 /* ---------- Setup: sınıf / ünite / yapı ---------- */
 
@@ -253,7 +244,7 @@ function advanceSolo() {
 function endSolo() {
   document.getElementById("solo-end-summary").textContent =
     "Skor: " + state.score + " puan · En uzun serin: " + state.bestStreak + " 🔥";
-  SoundManager.playWin();
+  HubSound.win();
   triggerConfetti();
   showScreen("screen-solo-end");
 }
@@ -337,7 +328,7 @@ function startTeamTimer() {
   state.timerId = setInterval(function () {
     state.timeLeft--;
     updateTeamTimerUi();
-    if (state.timeLeft <= 5 && state.timeLeft > 0) SoundManager.playTick();
+    if (state.timeLeft <= 5 && state.timeLeft > 0) HubSound.tick();
     if (state.timeLeft <= 0) {
       stopTeamTimer();
       endTurn(false);
@@ -364,9 +355,9 @@ function endTurn(guessed) {
   if (guessed) {
     earned = 10 + Math.floor(Math.max(state.timeLeft, 0) / 5) * 2;
     currentTeam().score += earned;
-    SoundManager.playCorrect();
+    HubSound.correct();
   } else {
-    SoundManager.playTimeUp();
+    HubSound.timeUp();
   }
 
   state.turnIndex++;
@@ -381,7 +372,7 @@ function endTurn(guessed) {
     state.finished = true;
     document.getElementById("score-title").textContent = "🏆 Oyun Bitti!";
     document.getElementById("continue-btn").textContent = "Yeni Oyun";
-    SoundManager.playWin();
+    HubSound.win();
     triggerConfetti();
   } else {
     document.getElementById("score-title").textContent = "Skor Tablosu";
@@ -554,14 +545,14 @@ checkBtn.addEventListener("click", function () {
       state.bestStreak = Math.max(state.bestStreak, state.streak);
       document.getElementById("play-score").textContent = state.score;
       document.getElementById("play-streak").textContent = state.streak;
-      SoundManager.playCorrect();
+      HubSound.correct();
       setTimeout(advanceSolo, 900);
     } else {
       endTurn(true);
     }
   } else {
     document.getElementById("play-feedback").textContent = "❌ Sırayı kontrol et, tekrar dene.";
-    SoundManager.playWrong();
+    HubSound.wrong();
     if (state.mode === "solo") state.streak = 0;
     sentenceAreaEl.classList.remove("shake");
     void sentenceAreaEl.offsetWidth;
@@ -593,12 +584,12 @@ function handleTileTap(zone, tileObj) {
     var idx = state.current.poolTiles.indexOf(tileObj);
     if (idx !== -1) state.current.poolTiles.splice(idx, 1);
     state.current.placedTiles.push(tileObj);
-    SoundManager.playPlace();
+    HubSound.tap();
   } else {
     var idx2 = state.current.placedTiles.indexOf(tileObj);
     if (idx2 !== -1) state.current.placedTiles.splice(idx2, 1);
     state.current.poolTiles.push(tileObj);
-    SoundManager.playRemove();
+    HubSound.undo();
   }
   document.getElementById("play-feedback").textContent = "";
   renderPlay();
@@ -703,8 +694,8 @@ window.addEventListener("pointerup", function (e) {
     document.getElementById("play-feedback").textContent = "";
     renderPlay();
 
-    if (targetZone === "sentence" && drag.homeZone !== "sentence") SoundManager.playPlace();
-    else if (targetZone === "pool" && drag.homeZone !== "pool") SoundManager.playRemove();
+    if (targetZone === "sentence" && drag.homeZone !== "sentence") HubSound.tap();
+    else if (targetZone === "pool" && drag.homeZone !== "pool") HubSound.undo();
   }
 
   endDragVisuals();

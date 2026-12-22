@@ -40,16 +40,7 @@ var shuffle = HubSetup.shuffle;
 
 /* ---------- Sound toggle ---------- */
 
-function refreshSoundToggleIcon() {
-  soundToggleBtn.textContent = SoundManager.isMuted() ? "🔇" : "🔊";
-}
-
-soundToggleBtn.addEventListener("click", function () {
-  SoundManager.setMuted(!SoundManager.isMuted());
-  refreshSoundToggleIcon();
-});
-
-refreshSoundToggleIcon();
+HubSound.bindToggle(soundToggleBtn);
 
 /* ---------- Setup screen ---------- */
 
@@ -134,13 +125,13 @@ function startGame() {
 
   pickNextWord();
   updateHud();
-  SoundManager.playHoot();
+  HubSound.hoot();
   scheduleWave(500);
 }
 
 function endGame() {
   state.running = false;
-  SoundManager.playGameOver();
+  HubSound.gameOver();
   document.getElementById("final-score").textContent = state.score;
   document.getElementById("final-combo").textContent = state.bestCombo;
   showScreen("screen-over");
@@ -296,7 +287,7 @@ function maybeLevelUp() {
   if (state.correctCount > 0 && state.correctCount % 6 === 0) {
     state.level++;
     state.fallSpeed = Math.min(BASE_FALL_SPEED + state.level * 14, MAX_FALL_SPEED);
-    SoundManager.playLevelUp();
+    HubSound.levelUp();
     showLevelToast("🌟 Seviye " + state.level + "!");
   }
 }
@@ -305,7 +296,7 @@ function onCorrectCatch(bubble) {
   state.bubbles.forEach(function (b) { fadeBubble(b); });
   state.bubbles = [];
 
-  SoundManager.playCorrect();
+  HubSound.sparkle();
   state.combo++;
   state.correctCount++;
   state.bestCombo = Math.max(state.bestCombo, state.combo);
@@ -318,7 +309,7 @@ function onCorrectCatch(bubble) {
 }
 
 function onWrongCatch(bubble) {
-  SoundManager.playWrong();
+  HubSound.drop();
   state.combo = 0;
   state.lives--;
   updateHud();

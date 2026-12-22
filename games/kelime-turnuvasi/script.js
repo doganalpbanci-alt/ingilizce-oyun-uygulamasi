@@ -27,23 +27,7 @@ var showScreen = HubSetup.screenSwitcher();
 
 /* ---------- Sound toggle & effects ---------- */
 
-function refreshSoundToggleIcon() {
-  soundToggleBtn.textContent = SoundManager.isMuted() ? "🔇" : "🔊";
-}
-
-soundToggleBtn.addEventListener("click", function () {
-  SoundManager.setMuted(!SoundManager.isMuted());
-  refreshSoundToggleIcon();
-});
-
-refreshSoundToggleIcon();
-
-var enableSoundBtn = document.getElementById("enable-sound-btn");
-enableSoundBtn.addEventListener("click", function () {
-  SoundManager.unlockAndTest();
-  refreshSoundToggleIcon();
-  enableSoundBtn.hidden = true;
-});
+HubSound.bindToggle(soundToggleBtn);
 
 function showGoalPopup() {
   var el = document.getElementById("goal-popup");
@@ -308,7 +292,7 @@ function startMatch(roundIndex, matchIndex, match) {
   taUi.hidden = state.mode === "race";
 
   showScreen("screen-match");
-  SoundManager.playWhistle();
+  HubSound.whistle();
 
   if (state.mode === "race") {
     playRound();
@@ -357,12 +341,12 @@ function finishMatch() {
   var winnerName = m.scoreA > m.scoreB ? m.a : m.b;
   state.rounds[m.roundIndex][m.matchIndex].winner = winnerName;
   state.match = null;
-  SoundManager.playFullTimeWhistle();
+  HubSound.fullTimeWhistle();
   renderBracketScreen();
   if (document.getElementById("screen-champion").hidden) {
     showScreen("screen-bracket");
   } else {
-    SoundManager.playCheer();
+    HubSound.cheer();
     triggerConfetti();
   }
 }
@@ -430,7 +414,7 @@ function startTimer() {
     return secondsLeft < ROUND_SECONDS;
   }).map(function (secondsLeft) {
     return setTimeout(function () {
-      if (!m.roundDecided) SoundManager.playTick();
+      if (!m.roundDecided) HubSound.clock();
     }, (ROUND_SECONDS - secondsLeft) * 1000);
   });
 
@@ -466,13 +450,13 @@ function handleOptionClick(side, isCorrect, btnEl) {
 
   if (isCorrect) {
     btnEl.classList.add("correct");
-    SoundManager.playGoal();
+    HubSound.goal();
     showGoalPopup();
     endRound(side);
     return;
   }
 
-  SoundManager.playWrong();
+  HubSound.foul();
   btnEl.classList.add("wrong");
   btnEl.disabled = true;
   if (side === "a") m.sideALocked = true;
@@ -535,7 +519,7 @@ function startTimeAttackRun(side) {
   var m = state.match;
   document.getElementById("ta-ready").hidden = true;
   document.getElementById("ta-playing").hidden = false;
-  SoundManager.playWhistle();
+  HubSound.whistle();
 
   var name = side === "a" ? m.a : m.b;
   document.getElementById("ta-playing-name").textContent = name;
@@ -604,12 +588,12 @@ function taHandleAnswer(isCorrect, btnEl) {
 
   if (isCorrect) {
     btnEl.classList.add("correct");
-    SoundManager.playGoal();
+    HubSound.goal();
     showGoalPopup();
     if (side === "a") m.taScoreA++;
     else m.taScoreB++;
   } else {
-    SoundManager.playWrong();
+    HubSound.foul();
     btnEl.classList.add("wrong");
   }
 

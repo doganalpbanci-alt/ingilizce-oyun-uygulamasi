@@ -157,7 +157,7 @@ Adımlar:
       (`ky-muted`, `kt-muted`, `aa-muted`, `cb-muted`, `kav-muted`,
       `cmk-muted`). Öğretmen bir oyunda sesi kapatınca diğerinde geri
       açılıyor. → Tek ortak anahtar (`hub-muted`).
-- [ ] **"Sesi Etkinleştir" düğmesi sadece Kelime Turnuvası'nda.** iPad'de
+- [x] ✅ 2026-12-22 (HubSound ilk dokunuşta kilidi açıyor, düğme kaldırıldı) **"Sesi Etkinleştir" düğmesi sadece Kelime Turnuvası'nda.** iPad'de
       standalone modda Web Audio kilidi için eklenmişti; aynı sorun diğer
       5 sesli oyunda da olabilir. iPad testinden sonra karar verilmeli.
 - [ ] **Klavye desteği 8 oyunun 2'sinde** (Adam Asmaca, Kelime Yakala).
@@ -191,7 +191,7 @@ Backlog (yeni maddeler oturumlar ilerledikçe buraya eklenecek):
       Harf Karıştır; ayrıca Halat Çekme + Doğru mu Yanlış mı gramer modu)
 - [ ] `data/grammar.js` + `data/twinkl-grammar.js` maddelerinin öğretmen onayı
       (özellikle 5. sınıf 2024 tema yapısı → yapı eşleştirmesi tahmine dayalı)
-- [ ] Eski 6 oyunun `sounds.js`'lerini `js/shared-sound.js`'e taşımak
+- [x] ✅ 2026-12-22 Eski 6 oyunun `sounds.js`'lerini `js/shared-sound.js`'e taşımak
       (çalışıyorlar; acil değil, bakım kolaylığı)
 - [ ] ⚠️ **Depo görünürlüğü kararı** — depo public, Twinkl içeriği herkese
       açık yayınlanıyor. Kullanıcı "şimdilik kalsın, sonra ilgilenmemiz
@@ -240,13 +240,13 @@ oturum birleştirir):
 - [x] **4.6 Birleştirme** — registry, `sw.js`, README/CLAUDE.md, uçtan uca test.
 
 ### Faz 5 — Bakım + yeni sınıf oyunu (2026-12-22)
-**Durum: 🟡 Sürüyor** — Faz 4 PR #3 ile main'e alındı, canlı sitede doğrulandı.
+**Durum: ✅ Tamamlandı (2026-12-22)** — Faz 4 PR #3 ile main'e alındı, canlı sitede doğrulandı.
 
-- [ ] **5.1 🎱 Kelime Tombala** (`games/kelime-tombala`, kelime) — öğrenciler
+- [x] **5.1 🎱 Kelime Tombala** (`games/kelime-tombala`, kelime) — öğrenciler
       tahtadaki listeden 9 kelimeyi kâğıda yazar; tahta Türkçe anlamı (ya da sesli
       İngilizcesini) çağırır, herkes kendi kâğıdında işaretler. Bireysel, aynı anda,
       hazırlıksız ("Ekstra Vaktin Var mı?" için de uygun).
-- [ ] **5.2 Ses birleştirme** — eski 6 oyunun `sounds.js`'i `js/shared-sound.js`'e
+- [x] **5.2 Ses birleştirme** — eski 6 oyunun `sounds.js`'i `js/shared-sound.js`'e
       taşınır; iOS ses kilidi (ilk dokunuşta AudioContext açma) ortak katmanda.
 - [x] **5.3 `.field span` düzeltmesi** (`css/setup.css`) — radyo kartı başlıkları
       alt satıra iniyor; bütün oyunlar görsel test edilerek ortak düzeltme.
@@ -762,3 +762,25 @@ konsol hatası/taşma yok, PWA çevrimdışı v12'de yeni oyunlar açılıyor, v
 Twinkl L6-15 için PDF gelirse Faz T2. Fırsat varsa: `css/setup.css` `.field span
 {display:block}` kuralı radyo kartı başlıklarını alt satıra itiyor (Fiil Halleri
 kendi CSS'inde düzeltti) — diğer oyunlar görsel test edilerek ortak düzeltme.
+
+### Oturum 2026-12-22 — Faz 4 yayında, Faz 5: bakım + Kelime Tombala
+- PR #3 (Faz 4) kullanıcı isteğiyle main'e birleştirildi; GitHub Pages yayını başarılı.
+  Birleşmiş kodda ve canlı sitede 17 sayfa hatasız, `sw.js` v12 yayında.
+- Dal main'den yeniden başlatıldı. 2 alt oturum + ana oturum:
+  - **🎱 Kelime Tombala** (yeni oyun, 16. oyun): listeden kâğıda kart, tahta Türkçe
+    anlamı/sesli kelimeyi çeker (elle ya da 8/12/20 sn otomatik), Kontrol ekranıyla
+    1. Çinko → 2. Çinko → Tombala. Bireysel, aynı anda, hazırlıksız.
+  - **Ses birleştirme:** eski 6 oyunun `sounds.js`'i silindi, sesler `HubSound`'a
+    taşındı (20 yeni efekt, mevcut API aynı). iOS ses kilidi ortak katmanda;
+    Kelime Turnuvası'nın "Sesi Etkinleştir" düğmesi kaldırıldı.
+  - `css/setup.css`: `.field span` kuralı radyo kartı başlıklarını alt satıra itiyordu
+    (Gramer Kulesi, Cümle Kurma, Doğru-Yanlış, Harf Karıştır, Turnuva, Parmakla Oyla,
+    Yaz-Göster) → düzeltildi.
+  - Kelime Kartları yazarak testte Türkçesi cevabı içeren 25 girdiyi atlıyor.
+  - `sw.js` → `v13` (77 dosya, diskle birebir).
+- **Test:** 18 sayfa × 3 ekran boyutu tur başlatma testi temiz; ses testi 32/32
+  (16 oyun × sesli/sessiz, AudioContext sayacıyla); Tombala testi ALL OK; Kelime
+  Kartları 78/78; PWA çevrimdışı v13. Gerçek iPad'de ses kilidi test edilmedi.
+- **Sıradaki oturumun hedefi:** iPad'de ses + PWA doğrulaması (kullanıcı), İçerik
+  İnceleme notları, Twinkl L6-15 PDF'i.
+

@@ -55,16 +55,7 @@ var shuffle = HubSetup.shuffle;
 
 /* ---------- Sound toggle ---------- */
 
-function refreshSoundToggleIcon() {
-  soundToggleBtn.textContent = SoundManager.isMuted() ? "🔇" : "🔊";
-}
-
-soundToggleBtn.addEventListener("click", function () {
-  SoundManager.setMuted(!SoundManager.isMuted());
-  refreshSoundToggleIcon();
-});
-
-refreshSoundToggleIcon();
+HubSound.bindToggle(soundToggleBtn);
 
 /* ---------- Setup ---------- */
 
@@ -174,7 +165,7 @@ document.getElementById("reveal-btn").addEventListener("click", function () {
 
   clearBoard();
   showScreen("screen-draw");
-  SoundManager.playStart();
+  HubSound.start();
   startTimer();
 });
 
@@ -195,11 +186,11 @@ function startTimer() {
     state.timeLeft--;
     updateTimerUi();
 
-    if (state.timeLeft <= 5 && state.timeLeft > 0) SoundManager.playTick();
+    if (state.timeLeft <= 5 && state.timeLeft > 0) HubSound.tick();
 
     if (state.timeLeft <= 0) {
       stopTimer();
-      SoundManager.playTimeUp();
+      HubSound.buzzer();
       endTurn(false);
     }
   }, 1000);
@@ -358,7 +349,7 @@ function endTurn(guessed) {
   if (guessed) {
     earned = 10 + Math.floor(Math.max(state.timeLeft, 0) / 10) * 2;
     currentTeam().score += earned;
-    SoundManager.playCorrect();
+    HubSound.success();
   }
 
   state.turnIndex++;
@@ -373,7 +364,7 @@ function endTurn(guessed) {
     state.finished = true;
     document.getElementById("score-title").textContent = "🏆 Oyun Bitti!";
     document.getElementById("continue-btn").textContent = "Yeni Oyun";
-    SoundManager.playFanfare();
+    HubSound.win();
     triggerConfetti();
   } else {
     document.getElementById("score-title").textContent = "Skor Tablosu";
@@ -388,7 +379,7 @@ document.getElementById("correct-btn").addEventListener("click", function () {
 });
 
 document.getElementById("pass-btn").addEventListener("click", function () {
-  SoundManager.playPass();
+  HubSound.pass();
   endTurn(false);
 });
 

@@ -17,6 +17,10 @@
  * ⚠️ TASLAK (2026-11-18): Ünite-yapı eşleştirmesi genel MEB öğretim programı
  * bilgisiyle yapıldı (5. sınıf 2024 tema yapısı dahil), kitaptaki resmi
  * kazanım listesiyle karşılaştırılıp öğretmen tarafından onaylanmadı.
+ *
+ * Kapsam (2026-12-21): 38 ünitenin her birinde 10 madde, toplam 380 madde
+ * (5. sınıf 80, 6-8. sınıflar 100'er). 2026-12-21'de eklenen 114 madde de
+ * TASLAK — öğretmen onayı bekliyor.
  */
 var GRAMMAR = {
   "5": {
@@ -36,7 +40,9 @@ var GRAMMAR = {
           ["My teacher ___ very kind.", "is", "are", "am"],
           ["They ___ my classmates.", "are", "is", "am"],
           ["Where ___ he from?", "is", "are", "am"],
-          ["He ___ not in my class.", "is", "am", "are"]
+          ["He ___ not in my class.", "is", "am", "are"],
+          ["___ your school big?", "Is", "Are", "Am"],
+          ["The canteen and the library ___ next to the gate.", "are", "is", "am"]
         ]
       },
       {
@@ -52,7 +58,9 @@ var GRAMMAR = {
           ["Can I ___ to the toilet, please?", "go", "goes", "going"],
           ["___ talk during the exam.", "Don't", "Doesn't", "Not"],
           ["There ___ a board in our classroom.", "is", "are", "am"],
-          ["There ___ twenty desks in the classroom.", "are", "is", "am"]
+          ["There ___ twenty desks in the classroom.", "are", "is", "am"],
+          ["___ your hand before you speak.", "Raise", "Raises", "Raising"],
+          ["Don't ___ your homework.", "forget", "forgets", "forgetting"]
         ]
       },
       {
@@ -67,7 +75,10 @@ var GRAMMAR = {
           ["I ___ like spinach.", "don't", "doesn't", "not"],
           ["My brother ___ like football.", "doesn't", "don't", "isn't"],
           ["Do you like cats? Yes, I ___.", "do", "am", "like"],
-          ["He has ___ brown eyes.", "got", "get", "have"]
+          ["He has ___ brown eyes.", "got", "get", "have"],
+          ["She ___ got a red scarf.", "has", "have", "is"],
+          ["___ you got an umbrella?", "Have", "Has", "Are"],
+          ["Does he like jeans? No, he ___.", "doesn't", "don't", "isn't"]
         ]
       },
       {
@@ -82,7 +93,10 @@ var GRAMMAR = {
           ["This is ___ bag.", "Ali's", "Alis", "Ali is"],
           ["My grandparents ___ on a farm.", "live", "lives", "living"],
           ["My uncle ___ a police officer.", "is", "are", "am"],
-          ["My brother and I ___ twins.", "are", "is", "am"]
+          ["My brother and I ___ twins.", "are", "is", "am"],
+          ["My grandfather has a garden. ___ garden is big.", "His", "He", "Him"],
+          ["My ___ name is Ayşe.", "mother's", "mothers", "mother"],
+          ["What ___ your aunt and uncle do?", "do", "does", "is"]
         ]
       },
       {
@@ -97,7 +111,10 @@ var GRAMMAR = {
           ["Is there ___ hospital near here?", "a", "an", "some"],
           ["There ___ two parks in my neighbourhood.", "are", "is", "am"],
           ["Turn ___ at the traffic lights.", "right", "rights", "righting"],
-          ["The museum is ___ front of the cinema.", "in", "at", "on"]
+          ["The museum is ___ front of the cinema.", "in", "at", "on"],
+          ["The cinema is ___ the bank.", "opposite", "between", "in front"],
+          ["The playground is ___ to the mosque.", "next", "between", "in front"],
+          ["Don't ___ left. Turn right.", "turn", "turns", "turning"]
         ]
       },
       {
@@ -112,7 +129,10 @@ var GRAMMAR = {
           ["They ___ live in a big city.", "don't", "doesn't", "aren't"],
           ["What language ___ people speak in Brazil?", "do", "does", "are"],
           ["It ___ a lot in London.", "rains", "rain", "raining"],
-          ["My pen friend ___ in Canada.", "lives", "live", "living"]
+          ["My pen friend ___ in Canada.", "lives", "live", "living"],
+          ["My father ___ pancakes on Sundays.", "cooks", "cook", "cooking"],
+          ["___ your mother make home-made jam?", "Does", "Do", "Is"],
+          ["The chef doesn't ___ garlic in this dish.", "use", "uses", "using"]
         ]
       },
       {
@@ -127,7 +147,10 @@ var GRAMMAR = {
           ["What ___ you doing?", "are", "is", "do"],
           ["She is ___ photos of flowers.", "taking", "take", "takes"],
           ["Monkeys can ___ trees.", "climb", "climbs", "climbing"],
-          ["The children ___ not swimming in the lake.", "are", "is", "am"]
+          ["The children ___ not swimming in the lake.", "are", "is", "am"],
+          ["The monkey ___ swinging in the tree.", "is", "are", "am"],
+          ["The giraffes are ___ leaves.", "eating", "eat", "eats"],
+          ["___ the lions sleeping now?", "Are", "Is", "Do"]
         ]
       },
       {
@@ -142,7 +165,10 @@ var GRAMMAR = {
           ["___ we travel to the Moon in the future?", "Will", "Are", "Is"],
           ["Cars won't ___ petrol in the future.", "use", "uses", "using"],
           ["The Sun ___ a star.", "is", "are", "will"],
-          ["There ___ be flying cars in the future.", "will", "are", "is"]
+          ["There ___ be flying cars in the future.", "will", "are", "is"],
+          ["We will ___ the island next summer.", "explore", "explores", "exploring"],
+          ["Will it be sunny tomorrow? Yes, it ___.", "will", "does", "are"],
+          ["My cousin ___ visit us next week.", "will", "is", "are"]
         ]
       }
     ]
@@ -164,7 +190,10 @@ var GRAMMAR = {
           ["We go to school ___ eight o'clock.", "at", "on", "in"],
           ["___ your father work on Saturdays?", "Does", "Do", "Is"],
           ["Ali ___ watch TV in the morning.", "doesn't", "don't", "isn't"],
-          ["They ___ to bed at ten.", "go", "goes", "going"]
+          ["They ___ to bed at ten.", "go", "goes", "going"],
+          ["My mother ___ a nap in the afternoon.", "takes", "take", "taking"],
+          ["What time ___ you have dinner?", "do", "does", "are"],
+          ["I attend a dance course ___ Saturdays.", "on", "in", "at"]
         ]
       },
       {
@@ -179,7 +208,10 @@ var GRAMMAR = {
           ["My sister ___ like eggs.", "doesn't", "don't", "isn't"],
           ["___ you like some honey? Yes, please.", "Would", "Do", "Are"],
           ["Are there ___ tomatoes on the table?", "any", "a", "much"],
-          ["She ___ jam and butter for breakfast.", "eats", "eat", "eating"]
+          ["She ___ jam and butter for breakfast.", "eats", "eat", "eating"],
+          ["How ___ eggs do you eat for breakfast?", "many", "much", "any"],
+          ["There are ___ muffins on the plate.", "some", "any", "much"],
+          ["Would you ___ some toast?", "like", "likes", "liking"]
         ]
       },
       {
@@ -193,8 +225,11 @@ var GRAMMAR = {
           ["Ankara is ___ than my hometown.", "more modern", "moderner", "modern"],
           ["The bus is ___ than a taxi.", "cheaper", "cheap", "more cheap"],
           ["The museum is ___ interesting than the zoo.", "more", "most", "very"],
-          ["The park is ___ than the city centre.", "safer", "safe", "more safe"],
-          ["Istanbul is bigger ___ Izmir.", "than", "that", "then"]
+          ["The park is ___ than the city centre.", "safer", "safe", "safest"],
+          ["Istanbul is bigger ___ Izmir.", "than", "that", "then"],
+          ["My hometown is ___ than Istanbul.", "smaller", "small", "more small"],
+          ["The skyscraper is ___ than the tower.", "higher", "high", "more high"],
+          ["Downtown is ___ than my street.", "busier", "busyer", "busy"]
         ]
       },
       {
@@ -208,7 +243,11 @@ var GRAMMAR = {
           ["I ___ happy when it is sunny.", "feel", "feels", "feeling"],
           ["She feels ___ because it's raining.", "sad", "sadly", "sadness"],
           ["It is ___ outside. Wear your coat.", "cold", "colds", "coldly"],
-          ["How ___ you feel today?", "do", "does", "are"]
+          ["How ___ you feel today?", "do", "does", "are"],
+          ["It is ___ today. I can't see the street.", "foggy", "fog", "fogs"],
+          ["How ___ she feel today? She feels sleepy.", "does", "do", "is"],
+          ["My brother ___ anxious before exams.", "feels", "feel", "feeling"],
+          ["What ___ the weather like in Ankara?", "is", "are", "does"]
         ]
       },
       {
@@ -222,7 +261,11 @@ var GRAMMAR = {
           ["The big wheel is ___ than the carousel.", "more exciting", "excitinger", "exciting"],
           ["I think the fair is ___.", "amazing", "amazed", "amaze"],
           ["The queue was very long. I felt ___.", "bored", "boring", "bore"],
-          ["Let's ___ the haunted house!", "try", "trying", "tries"]
+          ["Let's ___ the haunted house!", "try", "trying", "tries"],
+          ["I'm ___ about the carnival.", "excited", "exciting", "excite"],
+          ["The train ride was ___. I almost fell asleep.", "boring", "bored", "bore"],
+          ["Let's ___ on the bumper cars!", "go", "going", "goes"],
+          ["The bumper cars are ___ than the train ride.", "more exciting", "excitinger", "most exciting"]
         ]
       },
       {
@@ -237,7 +280,10 @@ var GRAMMAR = {
           ["She ___ in a hospital.", "works", "work", "working"],
           ["I want ___ a pilot.", "to be", "be", "being"],
           ["What ___ he do? He is a chef.", "does", "do", "is"],
-          ["Firefighters ___ people.", "help", "helps", "helping"]
+          ["Firefighters ___ people.", "help", "helps", "helping"],
+          ["A dentist ___ care of our teeth.", "takes", "take", "taking"],
+          ["What does a mechanic do? He ___ cars.", "repairs", "repair", "repairing"],
+          ["___ does your mother work? In a bank.", "Where", "What", "Who"]
         ]
       },
       {
@@ -252,7 +298,10 @@ var GRAMMAR = {
           ["Last year we ___ in a hotel.", "stayed", "stay", "staying"],
           ["___ you swim in the sea? Yes, I did.", "Did", "Do", "Were"],
           ["My parents ___ very happy on our last holiday.", "were", "was", "be"],
-          ["I didn't ___ a camera.", "take", "took", "taking"]
+          ["I didn't ___ a camera.", "take", "took", "taking"],
+          ["We ___ a snowman last winter.", "made", "make", "makes"],
+          ["Did you ___ skiing in Uludağ?", "go", "went", "going"],
+          ["We didn't ___ in a tent.", "sleep", "slept", "sleeping"]
         ]
       },
       {
@@ -267,7 +316,10 @@ var GRAMMAR = {
           ["Where ___ Ali last weekend?", "was", "were", "did"],
           ["My friends ___ at the bookshop yesterday.", "were", "was", "are"],
           ["I ___ a fairy tale last night.", "read", "reads", "reading"],
-          ["Fifty years ago there ___ only a few books here.", "were", "was", "are"]
+          ["Fifty years ago there ___ only a few books here.", "were", "was", "are"],
+          ["___ the novel interesting?", "Was", "Were", "Did"],
+          ["The magazines ___ on the bookshelf.", "were", "was", "did"],
+          ["Was your sister at the library? No, she ___.", "wasn't", "weren't", "didn't"]
         ]
       },
       {
@@ -282,7 +334,10 @@ var GRAMMAR = {
           ["We should ___ trees.", "plant", "plants", "planting"],
           ["People ___ use public transport.", "should", "should to", "shoulds"],
           ["Turn ___ the tap when you brush your teeth.", "off", "of", "out"],
-          ["Plastic bags ___ bad for the environment.", "are", "is", "am"]
+          ["Plastic bags ___ bad for the environment.", "are", "is", "am"],
+          ["We ___ waste electricity.", "shouldn't", "don't should", "shouldn't to"],
+          ["You should ___ the TV when you don't use it.", "unplug", "unplugs", "unplugging"],
+          ["We should ___ the amount of plastic.", "reduce", "reduces", "reducing"]
         ]
       },
       {
@@ -292,11 +347,15 @@ var GRAMMAR = {
         rule: "Oy vermek: vote for + kişi. Neden: because. Söz / gelecek: I will + fiil.",
         items: [
           ["I will vote ___ Elif.", "for", "to", "at"],
-          ["If I am the class president, I ___ help everyone.", "will", "am", "would"],
-          ["I will choose her ___ she is fair.", "because", "so", "but"],
+          ["If I am the class president, I ___ help everyone.", "will", "am", "does"],
+          ["I will choose her ___ she is fair.", "because", "because of", "why"],
           ["Every student ___ one vote.", "has", "have", "having"],
           ["The election ___ last Monday.", "was", "were", "is"],
-          ["Who ___ you vote for?", "did", "were", "was"]
+          ["Who ___ you vote for?", "did", "were", "was"],
+          ["The candidates ___ speeches yesterday.", "gave", "give", "gives"],
+          ["Children ___ rights, too.", "have", "has", "having"],
+          ["Who will you vote ___?", "for", "to", "at"],
+          ["If I ___ the president, I will make a fair law.", "am", "will be", "was"]
         ]
       }
     ]
@@ -318,7 +377,10 @@ var GRAMMAR = {
           ["My sister is more ___ than me.", "patient", "patienter", "patiently"],
           ["He ___ got a beard.", "has", "have", "is"],
           ["Elif is ___ friendly than Ayşe.", "more", "most", "very"],
-          ["They ___ tall and slim.", "are", "is", "has"]
+          ["They ___ tall and slim.", "are", "is", "has"],
+          ["What ___ she look like? She is tall and slim.", "does", "do", "is"],
+          ["My brother is very ___. He is never late.", "punctual", "punctually", "punctuality"],
+          ["She is ___ than me.", "more outgoing", "outgoinger", "most outgoing"]
         ]
       },
       {
@@ -333,7 +395,10 @@ var GRAMMAR = {
           ["How ___ do you play tennis?", "often", "much", "many"],
           ["I ___ go jogging in the morning.", "usually", "usual", "usuals"],
           ["We go cycling ___ a week.", "once", "one", "first"],
-          ["Does she ___ volleyball?", "play", "plays", "playing"]
+          ["Does she ___ volleyball?", "play", "plays", "playing"],
+          ["How often ___ she train?", "does", "do", "is"],
+          ["He plays football three ___ a week.", "times", "time", "timing"],
+          ["She ___ judo at the sports centre.", "does", "plays", "goes"]
         ]
       },
       {
@@ -344,11 +409,14 @@ var GRAMMAR = {
         items: [
           ["Atatürk ___ born in 1881.", "was", "were", "is"],
           ["She ___ her first novel in 1950.", "wrote", "writes", "written"],
-          ["Mozart ___ playing the piano at the age of four.", "started", "starts", "start"],
-          ["When ___ he die?", "did", "was", "does"],
+          ["Mozart ___ playing the piano at the age of four.", "started", "starting", "start"],
+          ["When ___ he die?", "did", "was", "is"],
           ["Einstein didn't ___ his school very much.", "like", "liked", "likes"],
           ["He became a famous scientist ___ 1905.", "in", "on", "at"],
-          ["Where ___ Picasso born?", "was", "did", "were"]
+          ["Where ___ Picasso born?", "was", "did", "were"],
+          ["He ___ from university in 1990.", "graduated", "graduate", "graduating"],
+          ["They got married ___ 1950.", "in", "on", "at"],
+          ["Where ___ she grow up?", "did", "was", "were"]
         ]
       },
       {
@@ -363,7 +431,10 @@ var GRAMMAR = {
           ["People shouldn't ___ wild animals.", "hunt", "hunts", "hunting"],
           ["Polar bears ___ in cold places.", "live", "lives", "living"],
           ["Does a penguin ___?", "fly", "flies", "flying"],
-          ["Cheetahs are ___ than lions.", "faster", "fast", "more fast"]
+          ["Cheetahs are ___ than lions.", "faster", "fast", "more fast"],
+          ["Snakes ___ their prey.", "hunt", "hunts", "hunting"],
+          ["A crocodile ___ a reptile.", "is", "are", "be"],
+          ["We shouldn't ___ the animals' habitats.", "harm", "harms", "harming"]
         ]
       },
       {
@@ -378,7 +449,10 @@ var GRAMMAR = {
           ["She ___ soap operas. She thinks they are boring.", "hates", "hate", "hating"],
           ["The news ___ at 7 p.m.", "starts", "start", "starting"],
           ["I can't stand ___ reality shows.", "watching", "watch", "to watched"],
-          ["___ your favourite TV programme?", "What's", "Who's", "Whose"]
+          ["___ your favourite TV programme?", "What's", "Who's", "Whose"],
+          ["I prefer sitcoms ___ talk shows.", "to", "than", "from"],
+          ["My sister enjoys ___ talk shows.", "watching", "watch", "to watch"],
+          ["What channel ___ the documentary on?", "is", "does", "are"]
         ]
       },
       {
@@ -393,7 +467,10 @@ var GRAMMAR = {
           ["Can you ___ the balloons?", "blow up", "blows up", "blowing up"],
           ["Sorry, I ___ come. I'm busy.", "can't", "not", "isn't"],
           ["They ___ sending invitations at the moment.", "are", "is", "does"],
-          ["We celebrate New Year's Eve ___ 31st December.", "on", "in", "at"]
+          ["We celebrate New Year's Eve ___ 31st December.", "on", "in", "at"],
+          ["My father ___ decorating the garden now.", "is", "are", "does"],
+          ["Are the guests ___ now?", "arriving", "arrive", "arrives"],
+          ["We celebrate Republic Day ___ October.", "in", "on", "at"]
         ]
       },
       {
@@ -408,7 +485,10 @@ var GRAMMAR = {
           ["I want ___ an astronaut.", "to be", "be", "being"],
           ["They ___ going to travel abroad.", "are", "is", "am"],
           ["I think I ___ be a teacher in the future.", "will", "am", "going"],
-          ["He isn't going to ___ a lawyer.", "become", "becomes", "becoming"]
+          ["He isn't going to ___ a lawyer.", "become", "becomes", "becoming"],
+          ["Is he going ___ a doctor?", "to be", "be", "being"],
+          ["What ___ you want to be in the future?", "do", "are", "does"],
+          ["She will probably ___ a famous writer.", "be", "is", "being"]
         ]
       },
       {
@@ -423,7 +503,10 @@ var GRAMMAR = {
           ["The pharmacy is ___ your left.", "on", "in", "at"],
           ["Excuse me, how ___ I get to the museum?", "can", "am", "is"],
           ["We ___ at the cinema last Saturday.", "were", "was", "are"],
-          ["Is there a bank ___ here?", "near", "nearly", "next"]
+          ["Is there a bank ___ here?", "near", "nearly", "next"],
+          ["___ you at the bakery this morning?", "Were", "Was", "Did"],
+          ["The police station is ___ to the fire station.", "next", "between", "along"],
+          ["My parents ___ at the shopping mall yesterday.", "were", "was", "are"]
         ]
       },
       {
@@ -434,11 +517,14 @@ var GRAMMAR = {
         items: [
           ["We ___ throw litter on the ground.", "mustn't", "mustn't to", "don't must"],
           ["We must ___ energy.", "save", "saves", "saving"],
-          ["If we cut down trees, animals ___ lose their homes.", "will", "are", "would"],
+          ["If we cut down trees, animals ___ lose their homes.", "will", "are", "is"],
           ["Factories ___ pollute rivers.", "shouldn't", "shouldn't to", "don't should"],
           ["Recycling ___ the environment.", "helps", "help", "helping"],
           ["If we ___ water, we will help the planet.", "save", "will save", "saved"],
-          ["Air pollution ___ a big problem in cities.", "is", "are", "be"]
+          ["Air pollution ___ a big problem in cities.", "is", "are", "be"],
+          ["If we ___ solar energy, we will reduce pollution.", "use", "will use", "used"],
+          ["We must ___ action now.", "take", "takes", "taking"],
+          ["Global warming ___ the planet.", "threatens", "threaten", "threatening"]
         ]
       },
       {
@@ -453,7 +539,10 @@ var GRAMMAR = {
           ["Did they ___ a rocket into space?", "send", "sent", "sending"],
           ["Venus is the ___ planet.", "hottest", "hotter", "hot"],
           ["Do you think people ___ live on Mars?", "will", "are", "was"],
-          ["The first astronaut ___ Yuri Gagarin.", "was", "were", "did"]
+          ["The first astronaut ___ Yuri Gagarin.", "was", "were", "did"],
+          ["The Sun is the ___ star to Earth.", "closest", "closer", "close"],
+          ["Scientists ___ a new planet last year.", "discovered", "discover", "discovers"],
+          ["The Moon ___ Earth.", "orbits", "orbit", "orbiting"]
         ]
       }
     ]
@@ -475,7 +564,10 @@ var GRAMMAR = {
           ["A true friend ___ secrets.", "keeps", "keep", "keeping"],
           ["She has to ___ her grandmother.", "visit", "visits", "visiting"],
           ["I'm sorry, but I ___ come to your party.", "can't", "don't can", "not can"],
-          ["My best friend always ___ me when I'm sad.", "supports", "support", "supporting"]
+          ["My best friend always ___ me when I'm sad.", "supports", "support", "supporting"],
+          ["I can ___ on my best friend.", "count", "counts", "counting"],
+          ["Sorry, I can't. I have to ___ my homework.", "do", "does", "doing"],
+          ["A good friend never ___ a promise.", "breaks", "break", "breaking"]
         ]
       },
       {
@@ -490,7 +582,10 @@ var GRAMMAR = {
           ["I prefer pop music ___ rock.", "to", "than", "from"],
           ["I'd rather ___ at home tonight.", "stay", "to stay", "staying"],
           ["My brother ___ going shopping.", "hates", "hate", "hating"],
-          ["Teenagers usually ___ time with their friends.", "spend", "spends", "spending"]
+          ["Teenagers usually ___ time with their friends.", "spend", "spends", "spending"],
+          ["I'm crazy ___ skateboarding.", "about", "on", "of"],
+          ["She'd rather ___ board games.", "play", "to play", "playing"],
+          ["Teenagers are keen on ___ trendy clothes.", "wearing", "wear", "wears"]
         ]
       },
       {
@@ -502,11 +597,13 @@ var GRAMMAR = {
           ["Add a cup ___ milk.", "of", "from", "with"],
           ["___ the onions into small pieces.", "Chop", "Chops", "Chopping"],
           ["After that, ___ the mixture for five minutes.", "stir", "stirs", "stirring"],
-          ["Pour the milk ___ a bowl.", "into", "onto", "at"],
+          ["Pour the milk ___ a bowl.", "into", "at", "than"],
           ["How ___ sugar do we need?", "much", "many", "lot"],
           ["How ___ eggs do we need?", "many", "much", "lot"],
           ["Don't ___ too much salt.", "add", "adds", "adding"],
-          ["Finally, ___ it hot.", "serve", "serves", "serving"]
+          ["Finally, ___ it hot.", "serve", "serves", "serving"],
+          ["___ the potatoes and slice them.", "Peel", "Peels", "Peeling"],
+          ["Put two slices ___ cheese on the bread.", "of", "at", "for"]
         ]
       },
       {
@@ -521,7 +618,10 @@ var GRAMMAR = {
           ["I ___ call you tomorrow.", "will", "am", "does"],
           ["Can I leave a ___?", "message", "messages", "messaging"],
           ["Who's ___, please?", "calling", "call", "calls"],
-          ["Sorry, she ___ here right now.", "isn't", "doesn't", "aren't"]
+          ["Sorry, she ___ here right now.", "isn't", "doesn't", "aren't"],
+          ["Could you put me ___ to the manager?", "through", "throw", "at"],
+          ["Sorry, you have the wrong ___.", "number", "numbers", "numbering"],
+          ["___ I take a message?", "Can", "Am", "Do"]
         ]
       },
       {
@@ -536,7 +636,10 @@ var GRAMMAR = {
           ["We should ___ our personal information online.", "protect", "protects", "protecting"],
           ["I ___ with you. Social media can be dangerous.", "agree", "am agree", "agrees"],
           ["How often ___ you go online?", "do", "does", "are"],
-          ["Cyberbullying ___ a serious problem.", "is", "are", "be"]
+          ["Cyberbullying ___ a serious problem.", "is", "are", "be"],
+          ["You should ___ a strong password.", "create", "creates", "creating"],
+          ["Do you agree ___ me?", "with", "to", "at"],
+          ["We use the Internet for ___ online games.", "playing", "play", "plays"]
         ]
       },
       {
@@ -551,7 +654,10 @@ var GRAMMAR = {
           ["I'd rather ___ rock climbing.", "try", "to try", "trying"],
           ["I prefer ___ to swimming.", "canoeing", "canoe", "to canoe"],
           ["This is the ___ adventure of my life!", "best", "better", "good"],
-          ["Mountain biking is ___ exciting than jogging.", "more", "most", "much"]
+          ["Mountain biking is ___ exciting than jogging.", "more", "most", "much"],
+          ["Skydiving is the ___ dangerous sport.", "most", "more", "much"],
+          ["I'd rather ___ hiking than paragliding.", "go", "to go", "going"],
+          ["Caving is ___ than horse riding.", "more challenging", "challenginger", "most challenging"]
         ]
       },
       {
@@ -566,7 +672,10 @@ var GRAMMAR = {
           ["Have you ever ___ sushi?", "eaten", "ate", "eat"],
           ["We ___ seen the Galata Tower.", "have", "has", "are"],
           ["I prefer travelling ___ train.", "by", "with", "on"],
-          ["___ you ever stayed in a hostel?", "Have", "Did", "Do"]
+          ["___ you ever stayed in a hostel?", "Have", "Did", "Do"],
+          ["Has she ever ___ a hot-air balloon?", "ridden", "rode", "ride"],
+          ["They have ___ the ancient city twice.", "visited", "visit", "visiting"],
+          ["Have you ever been to Cappadocia? Yes, I ___.", "have", "did", "was"]
         ]
       },
       {
@@ -581,7 +690,10 @@ var GRAMMAR = {
           ["I'm responsible for ___ the table.", "setting", "set", "sets"],
           ["___ you have to do the washing-up?", "Do", "Does", "Are"],
           ["We don't ___ to clean the windows.", "have", "has", "having"],
-          ["My father ___ the dishes after dinner.", "washes", "wash", "washing"]
+          ["My father ___ the dishes after dinner.", "washes", "wash", "washing"],
+          ["I'm in charge ___ feeding the pet.", "of", "for", "on"],
+          ["Does your brother have to ___ the bed?", "make", "makes", "making"],
+          ["We ___ have to iron the clothes.", "don't", "doesn't", "aren't"]
         ]
       },
       {
@@ -596,7 +708,10 @@ var GRAMMAR = {
           ["Penicillin was ___ by Alexander Fleming.", "discovered", "discover", "discovers"],
           ["Light bulbs ___ invented in the 19th century.", "were", "was", "are"],
           ["The results ___ checked by scientists every day.", "are", "is", "was"],
-          ["Who ___ the light bulb?", "invented", "was invented", "inventing"]
+          ["Who ___ the light bulb?", "invented", "was invented", "inventing"],
+          ["Vaccines ___ made in laboratories.", "are", "is", "do"],
+          ["Gravity was ___ by Newton.", "discovered", "discover", "discovering"],
+          ["Who ___ the telephone invented by?", "was", "did", "were"]
         ]
       },
       {
@@ -611,7 +726,10 @@ var GRAMMAR = {
           ["There might ___ a drought this summer.", "be", "is", "been"],
           ["Floods ___ a lot of damage every year.", "cause", "causes", "causing"],
           ["We ___ prepare an emergency kit.", "should", "should to", "shoulds"],
-          ["The volcano ___ in 2010.", "erupted", "erupts", "erupting"]
+          ["The volcano ___ in 2010.", "erupted", "erupts", "erupting"],
+          ["If the volcano ___, the villagers will leave.", "erupts", "will erupt", "erupted"],
+          ["An earthquake might ___ tonight.", "occur", "occurs", "occurred"],
+          ["We ___ run out of water if there is a drought.", "will", "are", "did"]
         ]
       }
     ]

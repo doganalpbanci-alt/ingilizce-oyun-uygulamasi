@@ -38,6 +38,15 @@ eklenmeyecek.
 **Sınıf kapsamı** (kullanıcı netleştirdi, 2026-08-28): 5-8. sınıf
 (ortaokul/LGS) aynı kalıyor, lise şimdilik yol planına girmiyor.
 
+## Oyun tasarlarken sınıf kuralları (öğretmenin ders sisteminden, 2026-12-21)
+
+- **Sırada eşli/grup etkinlik yok; el kaldırmaya dayalı format yok.** Tahtada
+  bütün sınıfla oynanan oyunda varsayılan "herkes aynı anda cevaplar" (parmakla
+  oylama, yaz-sonra-göster, koro). Takım modu isteğe bağlı, puan varsayılan bireysel.
+- **LGS'de hedef dışı kelimeler A1-A2**; LGS kelime eşleştirmesi İngilizce–Türkçe.
+- **Özel ders bireysel** (Twinkl, tablette/ekran paylaşımında): tek kişilik mod şart.
+- Öğrenci adı ya da kişisel veri hiçbir oyunda istenmez/saklanmaz.
+
 ## Değişmez mimari kısıtlar
 
 Bunlar hiçbir zaman ihlal edilmemeli — yeni oyun/pratik eklerken de geçerli:
@@ -65,6 +74,8 @@ data/twinkl.js        Twinkl ESL kelimeleri — CURRICULUM'a eklenir (curriculum
 data/twinkl-sentences.js  Twinkl ESL cümleleri — SENTENCES'a eklenir (sentences.js'ten SONRA yüklenir)
 data/grammar.js       Gramer maddeleri (MEB 5-8) — Gramer Kulesi / Halat Çekme / Doğru-Yanlış
 data/twinkl-grammar.js  Twinkl gramer maddeleri — GRAMMAR'a eklenir (grammar.js'ten SONRA)
+data/verbs.js         Fiil halleri (V1/V2/V3 + tr + örnek) — Fiil Halleri oyunu
+tools/veri-denetimi.js  Node ile çalışan veri denetimi (tarayıcıya yüklenmez, PRECACHE'e girmez)
 css/setup.css         Kurulum ekranı ortak stilleri (panel, onay kutuları, düğmeler)
 css/play.css          Oyun ekranı ortak stilleri (çipler, süre çubuğu, skor tablosu, konfeti animasyonu)
 js/games-registry.js  Hub içerik listesi (yeni oyun/araç = buraya 1 kayıt)
@@ -148,12 +159,14 @@ Yapı: `SENTENCES[sınıf].units[] = { id, title, structures[], sentences[] }`
 Kelime verisi olan her ünitenin cümle verisi olmak zorunda değil — Cümle
 Kurma oyunu yalnızca `SENTENCES`'ta karşılığı olan sınıf/üniteleri listeler.
 
-Mevcut kapsam: **MEB 5-8'in 38 ünitesinin tamamı** (208 cümle) +
-**Twinkl Level 1-5** (50 ders, 154 cümle — `data/twinkl-sentences.js`).
+Mevcut kapsam: **MEB 5-8'in 38 ünitesinin tamamı** (311 cümle, ünite başına ≥8) +
+**Twinkl Level 1-5** (50 ders, 400 cümle, ders başına 8 — `data/twinkl-sentences.js`).
 Hepsi **taslak**, öğretmen onayından geçmedi (dosya başlarında TASLAK notu var).
 
 - Cümle Kurma, tek kelimelik iki öğenin `and`/`or` etrafında yer değiştirmesini
-  doğru kabul eder (`isAcceptable`). Başka türlü iki sırada da doğru okunan
+  doğru kabul eder (`isAcceptable`); ayrıca sondaki zaman ifadesinin ("on Sundays",
+  "at seven", "in 1881", "every day", "yesterday") ya da when/if yan cümlesinin başa
+  alınmasını da kabul eder (`isFrontable`). Başka türlü iki sırada da doğru okunan
   cümle ("I like A but I don't like B", "X. Y." iki ayrı cümle) **yazma** —
   doğru cevap yanlış sayılır.
 
@@ -169,12 +182,29 @@ Yapı: `GRAMMAR[sınıf].units[] = { id, title, topic, rule, items[] }`
   doğru" olmamalı — yoksa iki doğru şık olur. Doğru mu Yanlış mı oyunu
   çeldiriciyle doldurulmuş cümleyi "yanlış cümle" olarak gösterdiği için bu
   kural orada da kritik.
-- Kapsam: MEB 38 ünite / 266 madde, Twinkl 50 ders / 200 madde. **Taslak.**
+- Kapsam: MEB 38 ünite / 380 madde (ünite başına 10), Twinkl 50 ders / 500
+  madde (ders başına 10). **Taslak.**
 
-## Mevcut içerik (12 oyun + 2 araç)
+## Fiil veritabanı (`data/verbs.js`)
+
+`VERBS[] = { v1, v2, v3, tr, level: "A1"|"A2"|"B1", ex, ex3, regular?, alt?, traps? }`
+— 135 fiil (113 düzensiz, 22 yazımı tuzaklı düzenli). `ex` V2'yi, `ex3` V3'ü
+bütün kelime olarak içerir. İki doğru yazım: `"was/were"` ya da `alt: ["learnt"]`
+(oyun ikisini de kabul eder, çeldirici yapmaz). `tr` tekil olmalı. **Taslak.**
+
+## Veri denetimi
+
+Veri girdikten sonra **`node tools/veri-denetimi.js`** çalıştır: aynı Türkçe
+çakışması, tekrar eden kelime, ≤12 kelime, geçersiz `structure`, ünite id/başlık
+eşleşmesi, tek `___` ve tekrarsız şıklar, VERBS tekilliği. Hata varsa çıkış 1.
+
+## Mevcut içerik (15 oyun + 2 araç)
 
 | Ad | Klasör | Skill | Not |
 |---|---|---|---|
+| 🖐️ Parmakla Oyla | `parmakla-oyla` | kelime, gramer | Bütün sınıf aynı anda parmakla cevaplar (el kaldırma yok). Öğretmen "çoğu/yarısı/azı" işaretler → sonda tekrar listesi + "Bunları Tekrar Sor". |
+| ✍️ Yaz ve Göster | `yaz-goster` | yazim | Herkes kâğıda yazar, birlikte gösterir; doğru yazım harf harf açılır. Dikte modu (HubSpeech). Zorlanılan kelimelerle tekrar turu. |
+| 🔁 Fiil Halleri | `fiil-halleri` | gramer | `VERBS` kullanır, unit picker yok (A1/A2/B1 seviye seçimi). 3 mod: Yalın Hâli Bul (LGS), Üçlüyü Tamamla (öğrenci hatası çeldiriciler), Hızlı Kartlar. Tek kişi + takımlı. |
 | ⚡ Doğru mu Yanlış mı? | `dogru-yanlis` | kelime, gramer | Süreli hızlı karar, seri çarpanı, rekor (localStorage). Klavye ← →. |
 | 🧱 Gramer Kulesi | `gramer-kulesi` | gramer | `GRAMMAR` kullanır. Doğru = kuleye blok. Tek kişi + takımlı (2-6 takım). |
 | 🔠 Harf Karıştır | `harf-karistir` | yazim | Karışık harflerden kelime yazma, ipucu, klavye, çözünce sesli okuma. |
@@ -188,7 +218,7 @@ Yapı: `GRAMMAR[sınıf].units[] = { id, title, topic, rule, items[] }`
 | 🧩 Kelime Eşleştirme | `kelime-eslestirme` | kelime | Hafıza kartı. Ses: `HubSound`. |
 | 🔤 Cümle Kurma | `cumle-kurma` | cumle-kurma | Karışık kelimelerden cümle kurma. Tek kişilik + takımlı mod, tıkla veya sürükle. `data/sentences.js` kullanır. Ses var. |
 | 📋 İçerik İnceleme | `icerik-inceleme` | kelime, cumle-kurma, gramer | Araç (öğretmen): kelime/cümle/gramer listesi, ⚑ işaret + not (localStorage `hub-review-flags`), "Notları Kopyala" metni, yazdırma. |
-| 📚 Kelime Kartları | `kelime-kartlari` | kelime | Araç: liste + flashcard (`category: "arac"`). 🔊 sesli okuma (`HubSpeech`). |
+| 📚 Kelime Kartları | `kelime-kartlari` | kelime | Araç: liste + Leitner kartları (Biliyorum/Tekrar, 5 kutu) + çoktan seçmeli/yazarak test + ünite ilerlemesi + ⭐ Zor Kelimeler. localStorage `hub-kk-leitner` (anahtar `meb|twinkl` + en + tr; öğrenci adı yok). |
 
 İlk 6 sesli oyun kendi `sounds.js`'lerini kullanıyor (hepsi `hub-muted`
 anahtarını paylaşır); yeni oyunlar `js/shared-sound.js` kullanır.
@@ -203,7 +233,7 @@ anahtarını paylaşır); yeni oyunlar `js/shared-sound.js` kullanır.
   ulaşmayabilir. Bunun için `new Request(url, {cache: "no-cache"})`
   kullanılıyor — sakın düz `fetch(request)`'e geri dönme.
 - **Yeni dosya eklenince:** `sw.js` içindeki `PRECACHE` listesine ekle **ve**
-  `CACHE_VERSION`'ı artır (şu an `v11`). İkisi de yapılmazsa yeni dosya
+  `CACHE_VERSION`'ı artır (şu an `v12`). İkisi de yapılmazsa yeni dosya
   önbelleğe girmez / eski sürüm servis edilmeye devam eder. (Sadece mevcut
   bir dosyayı düzenlediysen sürüm artırmak şart değil — network-first
   strateji güncel sürümü zaten taşır.)

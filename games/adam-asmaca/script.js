@@ -236,7 +236,7 @@ function finishRound(won) {
     state.solved++;
     state.streak++;
     SoundManager.playWin();
-    resultText.innerHTML = '🎉 Bravo! Kelime: <span class="answer">' + state.word.en.toUpperCase() + "</span>";
+    resultText.innerHTML = '🎉 Bravo! Kelime: <span class="answer" lang="en">' + state.word.en.toUpperCase() + "</span>";
   } else {
     state.failed++;
     state.streak = 0;
@@ -244,7 +244,7 @@ function finishRound(won) {
     renderWord(true);
     document.getElementById("face-alive").classList.remove("shown");
     document.getElementById("face-dead").classList.add("shown");
-    resultText.innerHTML = '😔 Bilemedik. Doğrusu: <span class="answer">' + state.word.en.toUpperCase() + "</span>";
+    resultText.innerHTML = '😔 Bilemedik. Doğrusu: <span class="answer" lang="en">' + state.word.en.toUpperCase() + "</span>";
   }
 
   updateStats();

@@ -19,6 +19,39 @@ var SKILL_LABELS = {
 
 var GAMES = [
   {
+    id: "parmakla-oyla",
+    title: "Parmakla Oyla",
+    description: "Bütün sınıf aynı anda cevaplar: süre bitince herkes doğru şıkkın numarasını parmağıyla gösterir. Sınıfın durumunu işaretle, sonda tekrar edilecekler listesi çıksın.",
+    icon: "🖐️",
+    path: "games/parmakla-oyla/index.html",
+    color: "#db2777",
+    category: "oyun",
+    skill: ["kelime", "gramer"],
+    tags: ["Tüm sınıf", "El kaldırmadan", "Tekrar listesi"]
+  },
+  {
+    id: "yaz-goster",
+    title: "Yaz ve Göster",
+    description: "Türkçesi çıkar ya da kelime sesli okunur; herkes sessizce kâğıda yazar, süre bitince birlikte gösterir. Doğru yazım harf harf açılır.",
+    icon: "✍️",
+    path: "games/yaz-goster/index.html",
+    color: "#65a30d",
+    category: "oyun",
+    skill: "yazim",
+    tags: ["Tüm sınıf", "Dikte", "Yazım"]
+  },
+  {
+    id: "fiil-halleri",
+    title: "Fiil Halleri",
+    description: "build – built – built: cümledeki geçmiş zaman fiilinin yalın hâlini bul, eksik hâli tamamla ya da hızlı kartlarla V1-V2-V3 çalış. LGS'ye uygun.",
+    icon: "🔁",
+    path: "games/fiil-halleri/index.html",
+    color: "#0369a1",
+    category: "oyun",
+    skill: "gramer",
+    tags: ["Tek kişi", "Takımlı", "LGS"]
+  },
+  {
     id: "dogru-yanlis",
     title: "Doğru mu Yanlış mı?",
     description: "Süreye karşı hızlı karar: kelime-anlam eşleşmesi ya da gramer cümlesi doğru mu? Seri yap, puanı katla. Ders başı ısınması için ideal.",
@@ -153,13 +186,13 @@ var GAMES = [
   {
     id: "kelime-kartlari",
     title: "Kelime Kartları",
-    description: "Ünite ünite kelime listesi incele veya flashcard ile kendini test et.",
+    description: "Kelime listesi, akıllı tekrar kartları (Biliyorum / Tekrar), çoktan seçmeli ya da yazarak test. Ünite ilerlemesi ve ⭐ Zor Kelimeler bu cihazda kalır.",
     icon: "📚",
     path: "games/kelime-kartlari/index.html",
     color: "#0ea5e9",
     category: "arac",
     skill: "kelime",
-    tags: ["Çalışma", "Flashcard"]
+    tags: ["Çalışma", "Aralıklı tekrar", "Test"]
   },
   {
     id: "icerik-inceleme",

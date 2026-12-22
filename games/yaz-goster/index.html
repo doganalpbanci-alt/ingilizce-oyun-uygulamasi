@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Yaz ve Göster - İngilizce Hub</title>
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/setup.css">
+<link rel="stylesheet" href="../../css/play.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="back-link" href="../../index.html">← Menüye Dön</a>
+<button id="sound-toggle" type="button" class="sound-toggle" aria-label="Sesi aç/kapat">🔊</button>
+
+<header class="hub-header yg-header">
+  <h1>✍️ Yaz ve Göster</h1>
+  <p class="tagline">Herkes sessizce yazar, süre bitince herkes aynı anda gösterir — el kaldırmak yok!</p>
+</header>
+
+<main>
+
+  <!-- 1) Kurulum -->
+  <section id="screen-setup" class="screen">
+    <div class="panel">
+      <h2>Ayarlar</h2>
+
+      <label class="field">
+        <span>Sınıf / Seviye</span>
+        <select id="grade-select"></select>
+      </label>
+
+      <div class="field">
+        <span>Üniteler (bir veya daha fazla seçebilirsin)</span>
+        <div class="unit-toggle-row">
+          <button type="button" id="select-all-units" class="ghost-btn small">Tümünü Seç</button>
+          <button type="button" id="clear-all-units" class="ghost-btn small">Temizle</button>
+        </div>
+        <div id="unit-checkboxes" class="unit-checkboxes"></div>
+        <p id="word-count" class="hint"></p>
+      </div>
+
+      <div class="field">
+        <span>Tahtada ne görünsün?</span>
+        <div class="mode-options">
+          <label class="mode-option checked">
+            <input type="radio" name="prompt-type" value="tr" checked>
+            <span class="mode-option-title">🇹🇷 Türkçe anlam</span>
+            <span class="mode-option-desc">Tahtada Türkçesi yazar, öğrenciler İngilizcesini yazar.</span>
+          </label>
+          <label class="mode-option yg-speech-option" hidden>
+            <input type="radio" name="prompt-type" value="audio">
+            <span class="mode-option-title">🔊 Sesli oku (dikte)</span>
+            <span class="mode-option-desc">Kelime sesli okunur, Türkçesi gizli kalır. Ses efektleri kapalı olsa da kelime okunur.</span>
+          </label>
+          <label class="mode-option yg-speech-option" hidden>
+            <input type="radio" name="prompt-type" value="both">
+            <span class="mode-option-title">🇹🇷 + 🔊 İkisi birden</span>
+            <span class="mode-option-desc">Türkçesi yazar ve kelime sesli okunur.</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="yg-two-col">
+        <label class="field">
+          <span>Kaç kelime?</span>
+          <select id="count-select">
+            <option value="8">8 kelime</option>
+            <option value="12" selected>12 kelime</option>
+            <option value="16">16 kelime</option>
+            <option value="20">20 kelime</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Yazma süresi</span>
+          <select id="time-select">
+            <option value="10">10 saniye</option>
+            <option value="15">15 saniye</option>
+            <option value="20" selected>20 saniye</option>
+            <option value="30">30 saniye</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="field">
+        <label class="mode-option checked">
+          <input type="checkbox" id="single-only" checked>
+          <span class="mode-option-title">Yalnızca tek kelimelik girdiler</span>
+          <span class="mode-option-desc">"ice cream", "look after" gibi kalıpları dışarıda bırakır.</span>
+        </label>
+      </div>
+
+      <p id="setup-error" class="error-text" hidden></p>
+      <button id="start-btn" type="button" class="primary-btn">Başla!</button>
+    </div>
+  </section>
+
+  <!-- 2) Oyun -->
+  <section id="screen-play" class="screen" hidden>
+    <div class="play-topbar">
+      <span class="play-chip" id="play-progress"></span>
+      <span class="play-chip" id="play-phase"></span>
+      <button type="button" class="ghost-btn small" data-action="back-to-setup">← Çık</button>
+    </div>
+
+    <div class="timer-track"><div id="timer-bar" class="timer-bar yg-timer"></div></div>
+
+    <div class="play-card yg-card" id="yg-card">
+      <p id="yg-label" class="yg-label">Türkçesi</p>
+      <p id="yg-clue" class="yg-clue"></p>
+      <button type="button" id="replay-btn" class="yg-replay" hidden aria-label="Tekrar dinle">🔊 <span>Tekrar Dinle</span></button>
+
+      <div id="yg-boxes" class="yg-boxes" lang="en" aria-live="polite"></div>
+
+      <div id="yg-show" class="yg-show" hidden>✋ Göster!</div>
+      <p id="yg-time" class="yg-time" aria-live="off"></p>
+
+      <div class="btn-row yg-actions" id="write-actions">
+        <button type="button" id="hint-btn" class="ghost-btn">💡 İpucu</button>
+        <button type="button" id="stop-btn" class="ghost-btn">⏩ Süreyi Bitir</button>
+      </div>
+
+      <div class="btn-row yg-actions" id="show-actions" hidden>
+        <button type="button" id="reveal-btn" class="primary-btn">🔤 Doğru Yazımı Aç</button>
+      </div>
+
+      <div id="rate-actions" class="yg-rate" hidden>
+        <p class="yg-rate-q">Sınıfın kaçı doğru yazdı?</p>
+        <div class="yg-rate-row">
+          <button type="button" class="yg-rate-btn good" data-rate="good">✅ Çoğu<small>1</small></button>
+          <button type="button" class="yg-rate-btn half" data-rate="half">🤏 Yarısı<small>2</small></button>
+          <button type="button" class="yg-rate-btn few" data-rate="few">❌ Azı<small>3</small></button>
+        </div>
+        <button type="button" id="next-btn" class="ghost-btn small yg-next">Değerlendirmeden geç →</button>
+      </div>
+
+      <p class="hint yg-kbd-hint" id="kbd-hint">Boşluk / Enter: ilerle</p>
+    </div>
+  </section>
+
+  <!-- 3) Bitiş -->
+  <section id="screen-end" class="screen" hidden>
+    <div class="panel champion-panel">
+      <div class="champion-emoji" id="end-emoji">✍️</div>
+      <h2 id="end-title">Tur Bitti!</h2>
+      <p id="end-summary"></p>
+      <div id="end-review" class="yg-review"></div>
+      <div class="btn-row yg-end-buttons">
+        <button type="button" class="ghost-btn" data-action="back-to-setup">← Ayarlar</button>
+        <button id="replay-struggled-btn" type="button" class="primary-btn" hidden>🔁 Bu kelimelerle tekrar oyna</button>
+        <button id="restart-btn" type="button" class="primary-btn">Yeni Tur</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div id="confetti-container" class="confetti-container"></div>
+
+<script src="../../data/curriculum.js"></script>
+<script src="../../data/twinkl.js"></script>
+<script src="../../js/shared-setup.js"></script>
+<script src="../../js/shared-sound.js"></script>
+<script src="../../js/shared-play.js"></script>
+<script src="../../js/shared-speech.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

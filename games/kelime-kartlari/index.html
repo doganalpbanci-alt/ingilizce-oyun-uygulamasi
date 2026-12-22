@@ -6,14 +6,16 @@
 <title>Kelime Kartları - İngilizce Oyun Merkezi</title>
 <link rel="stylesheet" href="../../css/style.css">
 <link rel="stylesheet" href="../../css/setup.css">
+<link rel="stylesheet" href="../../css/play.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="back-link" href="../../index.html">← Menüye Dön</a>
+<button type="button" id="sound-toggle" class="sound-toggle" aria-label="Sesi aç/kapat">🔊</button>
 
 <header class="hub-header">
   <h1>📚 Kelime Kartları</h1>
-  <p class="tagline">Ünite ünite kelime listesi incele veya flashcard ile kendini test et.</p>
+  <p class="tagline">Kelime listesi, akıllı tekrar kartları ve kendini test et — öğrendiklerin bu cihazda kayıtlı kalır.</p>
 </header>
 
 <main>
@@ -36,7 +38,21 @@
         <p id="unit-word-count" class="hint"></p>
         <p id="unit-error" class="error-text" hidden></p>
       </div>
-      <button id="view-btn" type="button" class="primary-btn">Görüntüle</button>
+
+      <div id="progress-panel" class="progress-panel" hidden>
+        <div class="progress-head">
+          <strong>📈 İlerleme</strong>
+          <span class="hint-inline">öğrenildi = 4. kutu ve üstü</span>
+        </div>
+        <div id="progress-list" class="progress-list"></div>
+        <button type="button" id="reset-progress-btn" class="ghost-btn small danger-btn">↺ Seçili ünitelerin ilerlemesini sıfırla</button>
+      </div>
+
+      <div class="setup-actions">
+        <button id="view-btn" type="button" class="primary-btn big-btn">Görüntüle</button>
+        <button id="hard-deck-btn" type="button" class="ghost-btn big-btn hard-btn">⭐ Zor Kelimeler <span id="hard-count" class="count-pill">0</span></button>
+      </div>
+      <p id="hard-hint" class="hint hard-hint">⭐ Zor Kelimeler: bu sınıf/seviyenin tüm ünitelerinden, en az bir kez yanlış yapılıp hâlâ 1. kutuda olan kelimeler.</p>
     </div>
   </section>
 
@@ -44,11 +60,13 @@
   <section id="screen-view" class="screen" hidden>
     <div class="view-toolbar">
       <button type="button" class="ghost-btn" data-action="back-to-setup">← Seçimi Değiştir</button>
-      <div class="mode-tabs">
-        <button type="button" id="tab-list" class="mode-tab active">📋 Liste</button>
-        <button type="button" id="tab-flashcard" class="mode-tab">🎴 Flashcard</button>
+      <div class="mode-tabs" role="tablist">
+        <button type="button" id="tab-list" class="mode-tab active" data-tab="list">📋 Liste</button>
+        <button type="button" id="tab-flashcard" class="mode-tab" data-tab="flashcard">🎴 Kartlar</button>
+        <button type="button" id="tab-test" class="mode-tab" data-tab="test">📝 Kendini Test Et</button>
       </div>
     </div>
+    <p id="deck-title" class="deck-title"></p>
 
     <!-- Liste görünümü -->
     <div id="list-view" class="list-view">
@@ -63,14 +81,18 @@
     <div id="flashcard-view" class="flashcard-view" hidden>
       <div class="flashcard-toolbar">
         <span id="flashcard-progress" class="flashcard-progress"></span>
+        <button type="button" id="study-btn" class="ghost-btn small">🧠 Çalışma Oturumu</button>
         <button type="button" id="shuffle-btn" class="ghost-btn small">🔀 Karıştır</button>
         <button type="button" id="restart-cards-btn" class="ghost-btn small">↺ Baştan</button>
+        <button type="button" id="direction-btn" class="ghost-btn small">⇄ Önce Türkçe</button>
         <button type="button" id="speak-card-btn" class="ghost-btn small speak-only" hidden>🔊 Dinle</button>
       </div>
+      <p id="session-info" class="session-info"></p>
 
       <div class="flashcard-scene">
-        <div id="flashcard" class="flashcard">
+        <div id="flashcard" class="flashcard" role="button" tabindex="0" aria-label="Kartı çevir">
           <div class="flashcard-face flashcard-front">
+            <span id="card-box-badge" class="card-box-badge"></span>
             <span id="flashcard-front-text" lang="en"></span>
           </div>
           <div class="flashcard-face flashcard-back">
@@ -78,20 +100,105 @@
           </div>
         </div>
       </div>
-      <p class="hint flashcard-hint">Kartın üzerine dokun/tıkla, çevrilsin</p>
+      <p class="hint flashcard-hint">Kartın üzerine dokun, çevrilsin · Klavye: ← → gezin, Boşluk çevir, 1 Biliyorum, 2 Tekrar</p>
+
+      <div class="leitner-row">
+        <button type="button" id="know-btn" class="leitner-btn know">✅ Biliyorum</button>
+        <button type="button" id="again-btn" class="leitner-btn again">🔁 Tekrar</button>
+      </div>
 
       <div class="flashcard-nav">
         <button type="button" id="prev-card-btn" class="ghost-btn">◀ Önceki</button>
         <button type="button" id="next-card-btn" class="primary-btn">Sonraki ▶</button>
       </div>
     </div>
+
+    <!-- Kendini Test Et -->
+    <div id="test-view" class="test-view" hidden>
+
+      <div id="test-setup" class="panel test-panel">
+        <h2>📝 Kendini Test Et</h2>
+        <div class="mode-options">
+          <label class="mode-option">
+            <input type="radio" name="test-type" value="mc-en" checked>
+            <span class="mode-option-title">🇬🇧 → 🇹🇷 Çoktan seçmeli</span>
+            <span class="mode-option-desc">İngilizce kelimeyi gör, 4 Türkçe anlamdan doğrusunu seç.</span>
+          </label>
+          <label class="mode-option">
+            <input type="radio" name="test-type" value="mc-tr">
+            <span class="mode-option-title">🇹🇷 → 🇬🇧 Çoktan seçmeli</span>
+            <span class="mode-option-desc">Türkçe anlamı gör, 4 İngilizce kelimeden doğrusunu seç.</span>
+          </label>
+          <label class="mode-option">
+            <input type="radio" name="test-type" value="type">
+            <span class="mode-option-title">✍️ Yazarak</span>
+            <span class="mode-option-desc">Türkçe anlamı gör, İngilizcesini yaz. Takılırsan "Harf ipucu" al.</span>
+          </label>
+        </div>
+        <label class="field test-count-field">
+          <span>Soru sayısı</span>
+          <select id="test-count">
+            <option value="10" selected>10 soru</option>
+            <option value="20">20 soru</option>
+            <option value="all">Hepsi</option>
+          </select>
+        </label>
+        <p class="hint">Sorular önce zorlandığın ve tekrar zamanı gelen kelimelerden seçilir.</p>
+        <button type="button" id="start-test-btn" class="primary-btn big-btn">Teste Başla</button>
+      </div>
+
+      <div id="test-question" class="panel test-panel" hidden>
+        <div class="test-top">
+          <span id="test-progress" class="flashcard-progress"></span>
+          <span id="test-score" class="test-score"></span>
+          <button type="button" id="quit-test-btn" class="ghost-btn small">✕ Testi Bitir</button>
+        </div>
+        <p id="test-prompt-label" class="test-prompt-label"></p>
+        <div class="test-prompt-row">
+          <p id="test-prompt" class="test-prompt"></p>
+          <button type="button" id="test-speak-btn" class="speak-btn big-speak" aria-label="Sesli oku" hidden>🔊</button>
+        </div>
+
+        <div id="mc-options" class="mc-options"></div>
+
+        <form id="type-form" class="type-form" autocomplete="off" hidden>
+          <p id="type-pattern" class="type-pattern" lang="en"></p>
+          <input id="type-input" class="type-input" type="text" lang="en" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="İngilizcesini yaz…">
+          <div class="type-actions">
+            <button type="button" id="hint-btn" class="ghost-btn">💡 Harf ipucu</button>
+            <button type="button" id="skip-btn" class="ghost-btn">🤷 Bilmiyorum</button>
+            <button type="submit" id="check-btn" class="primary-btn">Kontrol Et</button>
+          </div>
+        </form>
+
+        <p id="test-feedback" class="test-feedback" aria-live="polite"></p>
+        <button type="button" id="test-next-btn" class="primary-btn big-btn" hidden>Devam ▶</button>
+      </div>
+
+      <div id="test-result" class="panel test-panel" hidden>
+        <h2 id="result-title">Sonuç</h2>
+        <p id="result-score" class="result-score"></p>
+        <div id="missed-wrap" hidden>
+          <h3>Yanlış yaptıkların</h3>
+          <div id="missed-list" class="word-table"></div>
+        </div>
+        <div class="result-actions">
+          <button type="button" id="retry-missed-btn" class="primary-btn big-btn">🔁 Yanlışları tekrar çalış</button>
+          <button type="button" id="new-test-btn" class="ghost-btn big-btn">📝 Yeni test</button>
+        </div>
+      </div>
+    </div>
   </section>
 
 </main>
 
+<div id="confetti-container" class="confetti-container" aria-hidden="true"></div>
+
 <script src="../../data/curriculum.js"></script>
 <script src="../../data/twinkl.js"></script>
 <script src="../../js/shared-setup.js"></script>
+<script src="../../js/shared-sound.js"></script>
+<script src="../../js/shared-play.js"></script>
 <script src="../../js/shared-speech.js"></script>
 <script src="script.js"></script>
 </body>
